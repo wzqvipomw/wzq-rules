@@ -1,0 +1,106 @@
+# mihomo / OpenClash 示例：把 wzq-rules 的常用分类接进 rule-providers。
+# 策略组名（AI服务、流媒体、选择代理等）按自己的配置改；
+# 不需要的分类删掉对应 provider 和 RULE-SET 行即可。
+# 全部 41 个分类见 README 分类表，链接规律：
+#   https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/meta/<分类>.list
+
+rule-providers:
+  adrules:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/meta/adrules.list
+    path: ./ruleset/adrules.list
+  private:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/meta/private.list
+    path: ./ruleset/private.list
+  fake-ip-filter:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/meta/fake-ip-filter.list
+    path: ./ruleset/fake-ip-filter.list
+  ai:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/meta/ai.list
+    path: ./ruleset/ai.list
+  youtube:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/meta/youtube.list
+    path: ./ruleset/youtube.list
+  netflix:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/meta/netflix.list
+    path: ./ruleset/netflix.list
+  telegram:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/meta/telegram.list
+    path: ./ruleset/telegram.list
+  google:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/meta/google.list
+    path: ./ruleset/google.list
+  github:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/meta/github.list
+    path: ./ruleset/github.list
+  cn:
+    # domain 类型（payload）性能更好；classical 版是 meta/cn.list
+    type: http
+    behavior: domain
+    format: yaml
+    interval: 86400
+    url: https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/meta/domain/cn.yaml
+    path: ./ruleset/cn.yaml
+  cncidr:
+    type: http
+    behavior: ipcidr
+    format: yaml
+    interval: 86400
+    url: https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/meta/ipcidr/cncidr.yaml
+    path: ./ruleset/cncidr.yaml
+  gfw:
+    type: http
+    behavior: classical
+    format: text
+    interval: 86400
+    url: https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/meta/gfw.list
+    path: ./ruleset/gfw.list
+
+rules:
+  - RULE-SET,adrules,REJECT
+  - RULE-SET,private,DIRECT
+  - RULE-SET,ai,AI服务
+  - RULE-SET,youtube,流媒体
+  - RULE-SET,netflix,流媒体
+  - RULE-SET,telegram,选择代理
+  - RULE-SET,google,选择代理
+  - RULE-SET,github,选择代理
+  - RULE-SET,cn,DIRECT
+  - RULE-SET,cncidr,DIRECT,no-resolve
+  - RULE-SET,gfw,选择代理
+  - MATCH,选择代理
