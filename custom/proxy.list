@@ -1,0 +1,4 @@
+# 手写代理名单模板：填入规则后，在 config/categories.json 中新增分类引用本文件
+# （注意分类名不能与已有 proxy 分类重名，可用 proxy-custom；见 custom/README.md）。
+# 未引用时不生成任何规则集。
+# DOMAIN-SUFFIX,example.com
