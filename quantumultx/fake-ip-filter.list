@@ -1,0 +1,16 @@
+HOST-SUFFIX,battle.net
+HOST-SUFFIX,direct
+HOST-SUFFIX,home.arpa
+HOST-SUFFIX,lan
+HOST-SUFFIX,local
+HOST-SUFFIX,msftconnecttest.com
+HOST-SUFFIX,msftncsi.com
+HOST-SUFFIX,pool.ntp.org
+HOST-SUFFIX,push.apple.com
+HOST-SUFFIX,srv.nintendo.net
+HOST-SUFFIX,stun.*.*
+HOST-SUFFIX,xboxlive.com
+HOST,localhost
+HOST,time.apple.com
+HOST,time.windows.com
+HOST-KEYWORD,stun

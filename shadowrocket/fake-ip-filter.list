@@ -1,0 +1,16 @@
+DOMAIN-SUFFIX,battle.net
+DOMAIN-SUFFIX,direct
+DOMAIN-SUFFIX,home.arpa
+DOMAIN-SUFFIX,lan
+DOMAIN-SUFFIX,local
+DOMAIN-SUFFIX,msftconnecttest.com
+DOMAIN-SUFFIX,msftncsi.com
+DOMAIN-SUFFIX,pool.ntp.org
+DOMAIN-SUFFIX,push.apple.com
+DOMAIN-SUFFIX,srv.nintendo.net
+DOMAIN-SUFFIX,stun.*.*
+DOMAIN-SUFFIX,xboxlive.com
+DOMAIN,localhost
+DOMAIN,time.apple.com
+DOMAIN,time.windows.com
+DOMAIN-KEYWORD,stun

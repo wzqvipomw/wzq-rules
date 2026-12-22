@@ -1,0 +1,1 @@
+{"version":3,"rules":[{"domain":["localhost","time.apple.com","time.windows.com"],"domain_suffix":["battle.net","direct","home.arpa","lan","local","msftconnecttest.com","msftncsi.com","pool.ntp.org","push.apple.com","srv.nintendo.net","stun.*.*","xboxlive.com"],"domain_keyword":["stun"]}]}

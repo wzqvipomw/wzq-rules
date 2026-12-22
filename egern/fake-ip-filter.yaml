@@ -1,0 +1,20 @@
+no_resolve: true
+domain_suffix_set:
+  - 'battle.net'
+  - 'direct'
+  - 'home.arpa'
+  - 'lan'
+  - 'local'
+  - 'msftconnecttest.com'
+  - 'msftncsi.com'
+  - 'pool.ntp.org'
+  - 'push.apple.com'
+  - 'srv.nintendo.net'
+  - 'stun.*.*'
+  - 'xboxlive.com'
+domain_set:
+  - 'localhost'
+  - 'time.apple.com'
+  - 'time.windows.com'
+domain_keyword_set:
+  - 'stun'
