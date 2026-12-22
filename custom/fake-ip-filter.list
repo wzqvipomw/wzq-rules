@@ -1,0 +1,19 @@
+# Fake-IP 过滤：应绕过 Fake-IP、由客户端解析真实地址的域名
+# （局域网、NTP、连通性检测、推送、游戏主机服务等）
+# 格式见 custom/README.md；构建时合并进 fake-ip-filter 分类。
+DOMAIN-SUFFIX,lan
+DOMAIN-SUFFIX,local
+DOMAIN-SUFFIX,home.arpa
+DOMAIN-SUFFIX,direct
+DOMAIN,localhost
+DOMAIN-SUFFIX,msftconnecttest.com
+DOMAIN-SUFFIX,msftncsi.com
+DOMAIN-SUFFIX,push.apple.com
+DOMAIN-SUFFIX,pool.ntp.org
+DOMAIN,time.apple.com
+DOMAIN,time.windows.com
+DOMAIN-SUFFIX,stun.*.*
+DOMAIN-KEYWORD,stun
+DOMAIN-SUFFIX,srv.nintendo.net
+DOMAIN-SUFFIX,xboxlive.com
+DOMAIN-SUFFIX,battle.net
