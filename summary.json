@@ -1,251 +1,727 @@
 {
-  "abema": {
-    "count": 21,
-    "sources": [
-      "geosite:abema"
-    ]
-  },
-  "adrules": {
-    "count": 916,
-    "sources": [
-      "geosite:category-ads-all"
-    ]
-  },
-  "ai": {
-    "count": 250,
-    "sources": [
-      "geosite:category-ai-!cn"
-    ]
-  },
-  "apple": {
-    "count": 1673,
-    "sources": [
-      "geosite:apple"
-    ]
-  },
-  "apple-cn": {
-    "count": 304,
-    "sources": [
-      "geosite:apple@cn"
-    ]
-  },
-  "bahamut": {
-    "count": 5,
-    "sources": [
-      "geosite:bahamut"
-    ]
-  },
-  "bilibili": {
-    "count": 53,
-    "sources": [
-      "geosite:bilibili"
-    ]
-  },
-  "cdn": {
-    "count": 197,
-    "sources": [
-      "geosite:category-cdn-!cn"
-    ]
-  },
-  "cloudflare": {
-    "count": 986,
-    "sources": [
-      "geosite:cloudflare",
-      "geoip:cloudflare"
-    ]
-  },
-  "cn": {
-    "count": 110177,
-    "sources": [
-      "geosite:cn"
-    ]
-  },
-  "cncidr": {
-    "count": 5427,
-    "sources": [
-      "geoip:cn"
-    ]
-  },
-  "crypto": {
-    "count": 247,
-    "sources": [
-      "geosite:category-cryptocurrency"
-    ]
-  },
-  "dazn": {
-    "count": 8,
-    "sources": [
-      "geosite:dazn"
-    ]
-  },
-  "disney": {
-    "count": 224,
-    "sources": [
-      "geosite:disney"
-    ]
-  },
-  "douyin": {
-    "count": 71,
-    "sources": [
-      "geosite:douyin"
-    ]
-  },
-  "ecommerce": {
-    "count": 1332,
-    "sources": [
-      "geosite:category-ecommerce"
-    ]
-  },
-  "fake-ip-filter": {
-    "count": 16,
-    "sources": [
-      "inline (hand-written)"
-    ]
-  },
-  "finance": {
-    "count": 1277,
-    "sources": [
-      "geosite:category-finance"
-    ]
-  },
-  "forum": {
-    "count": 114,
-    "sources": [
-      "geosite:category-forums"
-    ]
-  },
-  "games": {
-    "count": 1103,
-    "sources": [
-      "geosite:category-games"
-    ]
-  },
-  "games-cn": {
-    "count": 37,
-    "sources": [
-      "geosite:category-games@cn"
-    ]
-  },
-  "gfw": {
-    "count": 4474,
-    "sources": [
-      "geosite:gfw"
-    ]
-  },
-  "github": {
-    "count": 66,
-    "sources": [
-      "geosite:github"
-    ]
-  },
-  "google": {
-    "count": 1088,
-    "sources": [
-      "geosite:google"
-    ]
-  },
-  "hulu": {
-    "count": 48,
-    "sources": [
-      "geosite:hulu"
-    ]
-  },
-  "microsoft": {
-    "count": 758,
-    "sources": [
-      "geosite:microsoft"
-    ]
-  },
-  "microsoft-cn": {
-    "count": 189,
-    "sources": [
-      "geosite:microsoft@cn"
-    ]
-  },
-  "netflix": {
-    "count": 24,
-    "sources": [
-      "geosite:netflix"
-    ]
-  },
-  "onedrive": {
-    "count": 16,
-    "sources": [
-      "geosite:onedrive"
-    ]
-  },
-  "paypal": {
-    "count": 245,
-    "sources": [
-      "geosite:paypal"
-    ]
-  },
-  "primevideo": {
-    "count": 24,
-    "sources": [
-      "geosite:primevideo"
-    ]
-  },
-  "private": {
-    "count": 160,
-    "sources": [
-      "geosite:private",
-      "geoip:private"
-    ]
-  },
-  "proxy": {
-    "count": 26855,
-    "sources": [
-      "geosite:geolocation-!cn"
-    ]
-  },
-  "socialmedia": {
-    "count": 627,
-    "sources": [
-      "geosite:category-social-media-!cn"
-    ]
-  },
-  "socialmedia-cn": {
-    "count": 57,
-    "sources": [
-      "geosite:category-social-media-cn"
-    ]
-  },
-  "spotify": {
-    "count": 28,
-    "sources": [
-      "geosite:spotify"
-    ]
-  },
-  "telegram": {
-    "count": 33,
-    "sources": [
-      "geosite:telegram",
-      "geoip:telegram"
-    ]
-  },
-  "tiktok": {
-    "count": 40,
-    "sources": [
-      "geosite:tiktok"
-    ]
-  },
-  "twitch": {
-    "count": 35,
-    "sources": [
-      "geosite:twitch"
-    ]
-  },
-  "twitter": {
-    "count": 24,
-    "sources": [
-      "geosite:twitter"
-    ]
-  },
-  "youtube": {
-    "count": 179,
-    "sources": [
-      "geosite:youtube"
-    ]
+  "generated_at": "2026-12-22",
+  "total_rules": 159408,
+  "categories": {
+    "abema": {
+      "description": "AbemaTV",
+      "count": 21,
+      "sources": [
+        "geosite:abema"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "adrules": {
+      "description": "广告拦截",
+      "count": 916,
+      "sources": [
+        "geosite:category-ads-all"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "ai": {
+      "description": "AI 服务（OpenAI、Claude、Gemini、Copilot 等）",
+      "count": 250,
+      "sources": [
+        "geosite:category-ai-!cn"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "apple": {
+      "description": "Apple 服务",
+      "count": 1673,
+      "sources": [
+        "geosite:apple"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "apple-cn": {
+      "description": "Apple 大陆可直连",
+      "count": 304,
+      "sources": [
+        "geosite:apple@cn"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "bahamut": {
+      "description": "巴哈姆特",
+      "count": 5,
+      "sources": [
+        "geosite:bahamut"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "bilibili": {
+      "description": "哔哩哔哩",
+      "count": 53,
+      "sources": [
+        "geosite:bilibili"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "cdn": {
+      "description": "CDN 静态资源",
+      "count": 197,
+      "sources": [
+        "geosite:category-cdn-!cn"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "cloudflare": {
+      "description": "Cloudflare（域名+IP）",
+      "count": 986,
+      "sources": [
+        "geosite:cloudflare",
+        "geoip:cloudflare"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "cn": {
+      "description": "大陆域名",
+      "count": 110177,
+      "sources": [
+        "geosite:cn"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "singbox"
+      ]
+    },
+    "cncidr": {
+      "description": "大陆 IP 段",
+      "count": 5427,
+      "sources": [
+        "geoip:cn"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "singbox"
+      ]
+    },
+    "crypto": {
+      "description": "加密货币交易所",
+      "count": 247,
+      "sources": [
+        "geosite:category-cryptocurrency"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "dazn": {
+      "description": "DAZN",
+      "count": 8,
+      "sources": [
+        "geosite:dazn"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "disney": {
+      "description": "Disney+",
+      "count": 224,
+      "sources": [
+        "geosite:disney"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "douyin": {
+      "description": "抖音",
+      "count": 71,
+      "sources": [
+        "geosite:douyin"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "ecommerce": {
+      "description": "海外电商",
+      "count": 1332,
+      "sources": [
+        "geosite:category-ecommerce"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "fake-ip-filter": {
+      "description": "Fake-IP 过滤（手写，见 custom/fake-ip-filter.list）",
+      "count": 16,
+      "sources": [
+        "custom:custom/fake-ip-filter.list"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "finance": {
+      "description": "金融服务",
+      "count": 1277,
+      "sources": [
+        "geosite:category-finance"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "forum": {
+      "description": "海外论坛",
+      "count": 114,
+      "sources": [
+        "geosite:category-forums"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "games": {
+      "description": "游戏平台",
+      "count": 1103,
+      "sources": [
+        "geosite:category-games"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "games-cn": {
+      "description": "游戏大陆可直连",
+      "count": 37,
+      "sources": [
+        "geosite:category-games@cn"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "gfw": {
+      "description": "GFW 屏蔽域名",
+      "count": 4474,
+      "sources": [
+        "geosite:gfw"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "singbox"
+      ]
+    },
+    "github": {
+      "description": "GitHub",
+      "count": 66,
+      "sources": [
+        "geosite:github"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "google": {
+      "description": "Google 服务",
+      "count": 1088,
+      "sources": [
+        "geosite:google"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "hulu": {
+      "description": "Hulu",
+      "count": 48,
+      "sources": [
+        "geosite:hulu"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "microsoft": {
+      "description": "Microsoft 服务",
+      "count": 758,
+      "sources": [
+        "geosite:microsoft"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "microsoft-cn": {
+      "description": "Microsoft 大陆可直连",
+      "count": 189,
+      "sources": [
+        "geosite:microsoft@cn"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "netflix": {
+      "description": "Netflix",
+      "count": 24,
+      "sources": [
+        "geosite:netflix"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "onedrive": {
+      "description": "OneDrive",
+      "count": 16,
+      "sources": [
+        "geosite:onedrive"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "paypal": {
+      "description": "PayPal",
+      "count": 245,
+      "sources": [
+        "geosite:paypal"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "primevideo": {
+      "description": "Prime Video",
+      "count": 24,
+      "sources": [
+        "geosite:primevideo"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "private": {
+      "description": "私有/局域网（域名+IP）",
+      "count": 160,
+      "sources": [
+        "geosite:private",
+        "geoip:private"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "proxy": {
+      "description": "海外需代理域名（geolocation-!cn）",
+      "count": 26855,
+      "sources": [
+        "geosite:geolocation-!cn"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "singbox"
+      ]
+    },
+    "socialmedia": {
+      "description": "海外社交媒体",
+      "count": 627,
+      "sources": [
+        "geosite:category-social-media-!cn"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "socialmedia-cn": {
+      "description": "国内社交媒体",
+      "count": 57,
+      "sources": [
+        "geosite:category-social-media-cn"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "spotify": {
+      "description": "Spotify",
+      "count": 28,
+      "sources": [
+        "geosite:spotify"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "telegram": {
+      "description": "Telegram（域名+IP）",
+      "count": 33,
+      "sources": [
+        "geosite:telegram",
+        "geoip:telegram"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "tiktok": {
+      "description": "TikTok",
+      "count": 40,
+      "sources": [
+        "geosite:tiktok"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "twitch": {
+      "description": "Twitch",
+      "count": 35,
+      "sources": [
+        "geosite:twitch"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "twitter": {
+      "description": "Twitter/X",
+      "count": 24,
+      "sources": [
+        "geosite:twitter"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "youtube": {
+      "description": "YouTube",
+      "count": 179,
+      "sources": [
+        "geosite:youtube"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    }
   }
 }
