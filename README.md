@@ -1,34 +1,56 @@
 # wzq-rules
 
-个人使用的代理分流规则集，面向 mihomo / OpenClash、Surge、Loon、Shadowrocket、Quantumult X、Egern 和 sing-box。
+个人使用的代理分流规则集，面向 mihomo / OpenClash、Surge、Loon、Shadowrocket、Quantumult X、Egern 和 sing-box。共 41 个分类，每天北京时间 07:30 由 GitHub Actions 从上游自动更新。
 
-规则数据由 `scripts/build.py` 从上游公开列表自动拉取并转换格式，每天北京时间 07:30 由 GitHub Actions 自动更新。本仓库只做格式转换，不维护规则内容本身；规则质量取决于上游。
+规则数据由 `scripts/build.py` 按 `config/categories.json` 的分类定义，从上游公开列表拉取、去重排序并转换格式；`custom/` 下的手写规则会合并进对应分类。本仓库只做聚合与格式转换，规则质量取决于上游。
 
-## 数据来源
+## 快速开始
 
-- 主要来源：[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)（`meta` 分支的 geosite / geoip 文本列表）
-- `fake-ip-filter` 为手写小列表（局域网、NTP、连通性检测、推送等应绕过 Fake-IP 的域名）
+各客户端可直接抄的示例在 `examples/`：
 
-各分类对应的上游名称见下方分类表「来源」列。
+- mihomo / OpenClash：[`examples/mihomo.yaml`](examples/mihomo.yaml)
+- Surge：[`examples/surge.conf`](examples/surge.conf)
+- Loon：[`examples/loon.conf`](examples/loon.conf)
+- Quantumult X：[`examples/quantumultx.conf`](examples/quantumultx.conf)
+- sing-box：[`examples/sing-box.json`](examples/sing-box.json)
+
+链接规律（jsDelivr CDN，也可把前缀换成 `https://raw.githubusercontent.com/wzqvipomw/wzq-rules/main/`）：
+
+```
+https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/meta/<分类>.list          # mihomo classical
+https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/meta/domain/<分类>.yaml   # mihomo domain
+https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/meta/ipcidr/<分类>.yaml   # mihomo ipcidr
+https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/surge/<分类>.list         # Surge
+https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/loon/<分类>.list          # Loon
+https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/shadowrocket/<分类>.list  # Shadowrocket
+https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/quantumultx/<分类>.list  # Quantumult X
+https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/egern/<分类>.yaml         # Egern
+https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/singbox/<分类>.json       # sing-box
+```
 
 ## 目录结构
 
 ```
-meta/               mihomo classical 规则集（DOMAIN-SUFFIX / DOMAIN / IP-CIDR 等）
-meta/domain/        mihomo domain 类型规则集（payload，+.域名）
-meta/ipcidr/        mihomo ipcidr 类型规则集（payload，CIDR）
-surge/              Surge RULE-SET
-loon/               Loon 规则集
-shadowrocket/       Shadowrocket 规则集
-quantumultx/        Quantumult X 规则集（HOST-SUFFIX / HOST / IP-CIDR）
-egern/              Egern 规则集（YAML）
-singbox/            sing-box source 规则集（JSON，version 3）
-scripts/            构建脚本与 Sub-Store 脚本
-templates/          OpenClash 配置模板
-summary.json        每次构建的分类规则数统计
+config/categories.json  分类定义（名称/说明/上游来源/生成格式），改分类改这里
+custom/                 手写规则，custom/<分类>.list 构建时合并进对应分类
+examples/               各客户端引用示例
+meta/                   mihomo classical 规则集（DOMAIN-SUFFIX / DOMAIN / IP-CIDR 等）
+meta/domain/            mihomo domain 类型规则集（payload，+.域名）
+meta/ipcidr/            mihomo ipcidr 类型规则集（payload，CIDR）
+surge/                  Surge RULE-SET
+loon/                   Loon 规则集
+shadowrocket/           Shadowrocket 规则集
+quantumultx/            Quantumult X 规则集（HOST-SUFFIX / HOST / IP-CIDR）
+egern/                  Egern 规则集（YAML）
+singbox/                sing-box source 规则集（JSON，version 3）
+scripts/                构建脚本与 Sub-Store 脚本
+templates/              OpenClash 配置模板
+summary.json            最近一次构建的日期与各分类规则数统计
 ```
 
-体积取舍：规则数超过 4000 的分类（`cn`、`proxy`、`gfw`、`cncidr`）只生成 `meta/` 与 `singbox/` 两份，不再重复生成 surge/loon/shadowrocket/quantumultx/egern 副本。Surge、Loon、Shadowrocket 可直接引用 `meta/<分类>.list`，classical 语法相同。
+生成目录（`meta/`、`surge/`、`loon/`、`shadowrocket/`、`quantumultx/`、`egern/`、`singbox/`）由构建脚本自动生成，不要手改；要改规则内容改 `config/categories.json` 或 `custom/`。
+
+体积取舍：大分类（`cn`、`proxy`、`gfw`、`cncidr`）只生成 `meta/` 与 `singbox/` 两份，不再重复生成 surge/loon/shadowrocket/quantumultx/egern 副本（在 categories.json 的 `formats` 里控制）。Surge、Loon、Shadowrocket 可直接引用 `meta/<分类>.list`，classical 语法相同；Quantumult X 语法不同，这几个大分类在 QuanX 里建议用内置规则代替。
 
 ## 分类表
 
@@ -52,7 +74,7 @@ summary.json        每次构建的分类规则数统计
 | `disney` | Disney+ | 224 | geosite:disney |
 | `douyin` | 抖音 | 71 | geosite:douyin |
 | `ecommerce` | 海外电商 | 1332 | geosite:category-ecommerce |
-| `fake-ip-filter` | Fake-IP 过滤（手写） | 16 | inline (hand-written) |
+| `fake-ip-filter` | Fake-IP 过滤（手写，见 custom/fake-ip-filter.list） | 16 | custom/fake-ip-filter.list |
 | `finance` | 金融服务 | 1277 | geosite:category-finance |
 | `forum` | 海外论坛 | 114 | geosite:category-forums |
 | `games` | 游戏平台 | 1103 | geosite:category-games |
@@ -78,69 +100,15 @@ summary.json        每次构建的分类规则数统计
 | `twitter` | Twitter/X | 24 | geosite:twitter |
 | `youtube` | YouTube | 179 | geosite:youtube |
 
-## 使用方法
+## 自定义规则
 
-raw 链接可直接匿名拉取，也可以走 jsDelivr CDN 加速：把 `https://raw.githubusercontent.com/wzqvipomw/wzq-rules/main/` 换成 `https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/`。
+往已有分类加自己的条目：在 `custom/` 下建 `<分类名>.list`（如 `custom/ai.list`），一行一条 classical 规则，构建时自动合并去重。新增纯手写分类、格式细节见 [`custom/README.md`](custom/README.md)。`fake-ip-filter` 就是纯手写分类，内容在 `custom/fake-ip-filter.list`。
 
-### mihomo / OpenClash
+## 数据来源与许可
 
-```yaml
-rule-providers:
-  ai:
-    type: http
-    behavior: classical
-    format: text
-    interval: 86400
-    url: https://raw.githubusercontent.com/wzqvipomw/wzq-rules/main/meta/ai.list
-    path: ./ruleset/ai.list
-  cn-domain:
-    type: http
-    behavior: domain
-    format: yaml
-    interval: 86400
-    url: https://raw.githubusercontent.com/wzqvipomw/wzq-rules/main/meta/domain/cn.yaml
-    path: ./ruleset/cn-domain.yaml
-
-rules:
-  - RULE-SET,ai,AI服务
-  - RULE-SET,cn-domain,DIRECT
-```
-
-### Surge / Loon / Shadowrocket
-
-```
-RULE-SET,https://raw.githubusercontent.com/wzqvipomw/wzq-rules/main/surge/ai.list,AI服务
-```
-
-
-### Quantumult X
-
-```
-[filter_remote]
-https://raw.githubusercontent.com/wzqvipomw/wzq-rules/main/quantumultx/ai.list, tag=ai, enabled=true
-```
-
-### sing-box
-
-```json
-{
-  "route": {
-    "rule_set": [
-      {
-        "tag": "ai",
-        "type": "remote",
-        "format": "source",
-        "url": "https://raw.githubusercontent.com/wzqvipomw/wzq-rules/main/singbox/ai.json",
-        "download_detour": "direct",
-        "update_interval": "1d"
-      }
-    ],
-    "rules": [
-      { "rule_set": "ai", "outbound": "proxy" }
-    ]
-  }
-}
-```
+- 主要来源：[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)（GPL-3.0，`meta` 分支的 geosite / geoip 文本列表）
+- `custom/` 下为手写规则
+- 本仓库以 GPL-3.0 发布，见 [`LICENSE`](LICENSE)；来源与附带脚本出处见 [`NOTICE.md`](NOTICE.md)
 
 ## 附带脚本与模板
 
@@ -154,4 +122,4 @@ https://raw.githubusercontent.com/wzqvipomw/wzq-rules/main/quantumultx/ai.list, 
 python3 scripts/build.py
 ```
 
-仅依赖 Python 3 标准库。某个上游源拉取失败时会警告并继续；任一分类最终为空则构建失败退出，避免把空规则集提交上来。
+仅依赖 Python 3 标准库。分类定义读 `config/categories.json`，手写规则读 `custom/`。某个上游源拉取失败时会警告并继续；任一分类最终为空则构建失败退出，避免把空规则集提交上来。构建会先清空生成目录再重写，输出确定性排序，重复运行结果一致。
