@@ -80,7 +80,7 @@ summary.json        每次构建的分类规则数统计
 
 ## 使用方法
 
-本仓库是私有仓库，raw 链接不能直接匿名拉取，需要带 GitHub token 的 Authorization 请求头。下面示例中的 `<TOKEN>` 换成你自己的 fine-grained personal access token（只需本仓库 Contents 只读权限），不要把真实 token 提交进任何配置文件仓库。
+raw 链接可直接匿名拉取，也可以走 jsDelivr CDN 加速：把 `https://raw.githubusercontent.com/wzqvipomw/wzq-rules/main/` 换成 `https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/`。
 
 ### mihomo / OpenClash
 
@@ -93,9 +93,6 @@ rule-providers:
     interval: 86400
     url: https://raw.githubusercontent.com/wzqvipomw/wzq-rules/main/meta/ai.list
     path: ./ruleset/ai.list
-    header:
-      Authorization:
-        - "Bearer <TOKEN>"
   cn-domain:
     type: http
     behavior: domain
@@ -103,9 +100,6 @@ rule-providers:
     interval: 86400
     url: https://raw.githubusercontent.com/wzqvipomw/wzq-rules/main/meta/domain/cn.yaml
     path: ./ruleset/cn-domain.yaml
-    header:
-      Authorization:
-        - "Bearer <TOKEN>"
 
 rules:
   - RULE-SET,ai,AI服务
@@ -118,7 +112,6 @@ rules:
 RULE-SET,https://raw.githubusercontent.com/wzqvipomw/wzq-rules/main/surge/ai.list,AI服务
 ```
 
-注意：这些客户端拉取私有仓库同样需要能带请求头；不支持自定义请求头的客户端无法直接拉私有 raw 链接，可改用本地文件或把规则同步到自己的服务器。
 
 ### Quantumult X
 
@@ -139,8 +132,7 @@ https://raw.githubusercontent.com/wzqvipomw/wzq-rules/main/quantumultx/ai.list, 
         "format": "source",
         "url": "https://raw.githubusercontent.com/wzqvipomw/wzq-rules/main/singbox/ai.json",
         "download_detour": "direct",
-        "update_interval": "1d",
-        "headers": { "Authorization": "Bearer <TOKEN>" }
+        "update_interval": "1d"
       }
     ],
     "rules": [
