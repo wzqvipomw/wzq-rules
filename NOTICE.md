@@ -1,0 +1,26 @@
+# 许可与来源说明
+
+本仓库以 GNU General Public License v3.0 发布，见 `LICENSE`。
+
+## 规则数据
+
+`meta/`、`surge/`、`loon/`、`shadowrocket/`、`quantumultx/`、`egern/`、
+`singbox/` 下的规则集由 `scripts/build.py` 从以下上游公开列表自动拉取、
+去重排序并转换格式生成，内容版权归上游项目及其贡献者：
+
+- [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)
+  （GPL-3.0；`meta` 分支的 geosite / geoip 文本列表，
+  其数据又来自 v2fly/domain-list-community、Loyalsoldier、gfwlist 等项目）
+
+`custom/` 下为手写规则。每个分类的具体来源见 `config/categories.json`
+和 `summary.json`。
+
+## 附带脚本
+
+- `scripts/build.py`：本仓库原创，GPL-3.0。
+- `scripts/rename_self_mod.js`：Sub-Store 节点重命名脚本，个人改版，
+  源自 [FengNinger/substore_rename_rule](https://github.com/FengNinger/substore_rename_rule)。
+- `scripts/powerfullz-convert.js`：powerfullz 的 Sub-Store 覆写脚本（格式化版），
+  源自 [powerfullz/override-rules](https://github.com/powerfullz/override-rules)，
+  版权归原作者。
+- `templates/openclash-template.yaml`：个人配置模板，不含订阅链接与密钥。
