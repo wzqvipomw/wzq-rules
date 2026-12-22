@@ -1,1 +1,251 @@
-{}
+{
+  "abema": {
+    "count": 21,
+    "sources": [
+      "geosite:abema"
+    ]
+  },
+  "adrules": {
+    "count": 916,
+    "sources": [
+      "geosite:category-ads-all"
+    ]
+  },
+  "ai": {
+    "count": 250,
+    "sources": [
+      "geosite:category-ai-!cn"
+    ]
+  },
+  "apple": {
+    "count": 1673,
+    "sources": [
+      "geosite:apple"
+    ]
+  },
+  "apple-cn": {
+    "count": 304,
+    "sources": [
+      "geosite:apple@cn"
+    ]
+  },
+  "bahamut": {
+    "count": 5,
+    "sources": [
+      "geosite:bahamut"
+    ]
+  },
+  "bilibili": {
+    "count": 53,
+    "sources": [
+      "geosite:bilibili"
+    ]
+  },
+  "cdn": {
+    "count": 197,
+    "sources": [
+      "geosite:category-cdn-!cn"
+    ]
+  },
+  "cloudflare": {
+    "count": 986,
+    "sources": [
+      "geosite:cloudflare",
+      "geoip:cloudflare"
+    ]
+  },
+  "cn": {
+    "count": 110177,
+    "sources": [
+      "geosite:cn"
+    ]
+  },
+  "cncidr": {
+    "count": 5427,
+    "sources": [
+      "geoip:cn"
+    ]
+  },
+  "crypto": {
+    "count": 247,
+    "sources": [
+      "geosite:category-cryptocurrency"
+    ]
+  },
+  "dazn": {
+    "count": 8,
+    "sources": [
+      "geosite:dazn"
+    ]
+  },
+  "disney": {
+    "count": 224,
+    "sources": [
+      "geosite:disney"
+    ]
+  },
+  "douyin": {
+    "count": 71,
+    "sources": [
+      "geosite:douyin"
+    ]
+  },
+  "ecommerce": {
+    "count": 1332,
+    "sources": [
+      "geosite:category-ecommerce"
+    ]
+  },
+  "fake-ip-filter": {
+    "count": 16,
+    "sources": [
+      "inline (hand-written)"
+    ]
+  },
+  "finance": {
+    "count": 1277,
+    "sources": [
+      "geosite:category-finance"
+    ]
+  },
+  "forum": {
+    "count": 114,
+    "sources": [
+      "geosite:category-forums"
+    ]
+  },
+  "games": {
+    "count": 1103,
+    "sources": [
+      "geosite:category-games"
+    ]
+  },
+  "games-cn": {
+    "count": 37,
+    "sources": [
+      "geosite:category-games@cn"
+    ]
+  },
+  "gfw": {
+    "count": 4474,
+    "sources": [
+      "geosite:gfw"
+    ]
+  },
+  "github": {
+    "count": 66,
+    "sources": [
+      "geosite:github"
+    ]
+  },
+  "google": {
+    "count": 1088,
+    "sources": [
+      "geosite:google"
+    ]
+  },
+  "hulu": {
+    "count": 48,
+    "sources": [
+      "geosite:hulu"
+    ]
+  },
+  "microsoft": {
+    "count": 758,
+    "sources": [
+      "geosite:microsoft"
+    ]
+  },
+  "microsoft-cn": {
+    "count": 189,
+    "sources": [
+      "geosite:microsoft@cn"
+    ]
+  },
+  "netflix": {
+    "count": 24,
+    "sources": [
+      "geosite:netflix"
+    ]
+  },
+  "onedrive": {
+    "count": 16,
+    "sources": [
+      "geosite:onedrive"
+    ]
+  },
+  "paypal": {
+    "count": 245,
+    "sources": [
+      "geosite:paypal"
+    ]
+  },
+  "primevideo": {
+    "count": 24,
+    "sources": [
+      "geosite:primevideo"
+    ]
+  },
+  "private": {
+    "count": 160,
+    "sources": [
+      "geosite:private",
+      "geoip:private"
+    ]
+  },
+  "proxy": {
+    "count": 26855,
+    "sources": [
+      "geosite:geolocation-!cn"
+    ]
+  },
+  "socialmedia": {
+    "count": 627,
+    "sources": [
+      "geosite:category-social-media-!cn"
+    ]
+  },
+  "socialmedia-cn": {
+    "count": 57,
+    "sources": [
+      "geosite:category-social-media-cn"
+    ]
+  },
+  "spotify": {
+    "count": 28,
+    "sources": [
+      "geosite:spotify"
+    ]
+  },
+  "telegram": {
+    "count": 33,
+    "sources": [
+      "geosite:telegram",
+      "geoip:telegram"
+    ]
+  },
+  "tiktok": {
+    "count": 40,
+    "sources": [
+      "geosite:tiktok"
+    ]
+  },
+  "twitch": {
+    "count": 35,
+    "sources": [
+      "geosite:twitch"
+    ]
+  },
+  "twitter": {
+    "count": 24,
+    "sources": [
+      "geosite:twitter"
+    ]
+  },
+  "youtube": {
+    "count": 179,
+    "sources": [
+      "geosite:youtube"
+    ]
+  }
+}
