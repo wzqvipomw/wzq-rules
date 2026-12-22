@@ -6,6 +6,8 @@ on:
     paths:
       - "scripts/build.py"
       - ".github/workflows/build.yml"
+      - "config/**"
+      - "custom/**"
   schedule:
     # 07:30 Beijing time (UTC+8) = 23:30 UTC previous day
     - cron: "30 23 * * *"
