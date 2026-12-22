@@ -1,0 +1,136 @@
+{
+    "_comment": "sing-box 示例：把 route 段并入自己的配置，出站名按自己的改。全部 41 个分类见 README 分类表，链接规律 https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/singbox/<分类>.json",
+    "route": {
+        "final": "proxy",
+        "rule_set": [
+            {
+                "download_detour": "direct",
+                "format": "source",
+                "tag": "adrules",
+                "type": "remote",
+                "update_interval": "1d",
+                "url": "https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/singbox/adrules.json"
+            },
+            {
+                "download_detour": "direct",
+                "format": "source",
+                "tag": "private",
+                "type": "remote",
+                "update_interval": "1d",
+                "url": "https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/singbox/private.json"
+            },
+            {
+                "download_detour": "direct",
+                "format": "source",
+                "tag": "ai",
+                "type": "remote",
+                "update_interval": "1d",
+                "url": "https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/singbox/ai.json"
+            },
+            {
+                "download_detour": "direct",
+                "format": "source",
+                "tag": "youtube",
+                "type": "remote",
+                "update_interval": "1d",
+                "url": "https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/singbox/youtube.json"
+            },
+            {
+                "download_detour": "direct",
+                "format": "source",
+                "tag": "netflix",
+                "type": "remote",
+                "update_interval": "1d",
+                "url": "https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/singbox/netflix.json"
+            },
+            {
+                "download_detour": "direct",
+                "format": "source",
+                "tag": "telegram",
+                "type": "remote",
+                "update_interval": "1d",
+                "url": "https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/singbox/telegram.json"
+            },
+            {
+                "download_detour": "direct",
+                "format": "source",
+                "tag": "google",
+                "type": "remote",
+                "update_interval": "1d",
+                "url": "https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/singbox/google.json"
+            },
+            {
+                "download_detour": "direct",
+                "format": "source",
+                "tag": "github",
+                "type": "remote",
+                "update_interval": "1d",
+                "url": "https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/singbox/github.json"
+            },
+            {
+                "download_detour": "direct",
+                "format": "source",
+                "tag": "cn",
+                "type": "remote",
+                "update_interval": "1d",
+                "url": "https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/singbox/cn.json"
+            },
+            {
+                "download_detour": "direct",
+                "format": "source",
+                "tag": "cncidr",
+                "type": "remote",
+                "update_interval": "1d",
+                "url": "https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/singbox/cncidr.json"
+            },
+            {
+                "download_detour": "direct",
+                "format": "source",
+                "tag": "gfw",
+                "type": "remote",
+                "update_interval": "1d",
+                "url": "https://cdn.jsdelivr.net/gh/wzqvipomw/wzq-rules@main/singbox/gfw.json"
+            }
+        ],
+        "rules": [
+            {
+                "outbound": "block",
+                "rule_set": "adrules"
+            },
+            {
+                "outbound": "direct",
+                "rule_set": "private"
+            },
+            {
+                "outbound": "proxy",
+                "rule_set": "ai"
+            },
+            {
+                "outbound": "proxy",
+                "rule_set": [
+                    "youtube",
+                    "netflix"
+                ]
+            },
+            {
+                "outbound": "proxy",
+                "rule_set": [
+                    "telegram",
+                    "google",
+                    "github"
+                ]
+            },
+            {
+                "outbound": "direct",
+                "rule_set": [
+                    "cn",
+                    "cncidr"
+                ]
+            },
+            {
+                "outbound": "proxy",
+                "rule_set": "gfw"
+            }
+        ]
+    }
+}
