@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Build multi-client proxy rule sets from public upstream lists.
 
-Rule data comes from MetaCubeX/meta-rules-dat (meta branch, text lists).
-This script only reformats that data; it contains no rule data of its own
-except the small hand-written fake-ip-filter category below.
+Category definitions live in config/categories.json (name, description,
+geosite/geoip sources, formats to generate). Rule data comes from
+MetaCubeX/meta-rules-dat (meta branch, text lists); hand-written additions
+in custom/<category>.list are merged into the matching category.
 
 Usage: python3 scripts/build.py
 Outputs are written relative to the repository root (parent of scripts/).
-Only the Python standard library is used.
+Only the Python standard library is used. Output is deterministic:
+categories are processed in name order and every rule list is sorted.
 """
 
+import datetime
 import ipaddress
 import json
 import sys
@@ -18,80 +21,64 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+CONFIG_PATH = ROOT / "config" / "categories.json"
+CUSTOM_DIR = ROOT / "custom"
 GEOSITE = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/{}.list"
 GEOIP = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/{}.list"
 USER_AGENT = "wzq-rules-builder/1.0 (+https://github.com/wzqvipomw/wzq-rules)"
 
-# category -> {"geosite": [...], "geoip": [...], "note": str}
-CATEGORIES = {
-    "ai": {"geosite": ["category-ai-!cn"]},
-    "apple": {"geosite": ["apple"]},
-    "apple-cn": {"geosite": ["apple@cn"]},
-    "bahamut": {"geosite": ["bahamut"]},
-    "bilibili": {"geosite": ["bilibili"]},
-    "cdn": {"geosite": ["category-cdn-!cn"]},
-    "cloudflare": {"geosite": ["cloudflare"], "geoip": ["cloudflare"]},
-    "cn": {"geosite": ["cn"]},
-    "cncidr": {"geoip": ["cn"]},
-    "crypto": {"geosite": ["category-cryptocurrency"]},
-    "dazn": {"geosite": ["dazn"]},
-    "abema": {"geosite": ["abema"]},
-    "disney": {"geosite": ["disney"]},
-    "douyin": {"geosite": ["douyin"]},
-    "ecommerce": {"geosite": ["category-ecommerce"]},
-    "finance": {"geosite": ["category-finance"]},
-    "forum": {"geosite": ["category-forums"]},
-    "games": {"geosite": ["category-games"]},
-    "games-cn": {"geosite": ["category-games@cn"]},
-    "gfw": {"geosite": ["gfw"]},
-    "github": {"geosite": ["github"]},
-    "google": {"geosite": ["google"]},
-    "hulu": {"geosite": ["hulu"]},
-    "microsoft": {"geosite": ["microsoft"]},
-    "microsoft-cn": {"geosite": ["microsoft@cn"]},
-    "netflix": {"geosite": ["netflix"]},
-    "onedrive": {"geosite": ["onedrive"]},
-    "paypal": {"geosite": ["paypal"]},
-    "primevideo": {"geosite": ["primevideo"]},
-    "private": {"geosite": ["private"], "geoip": ["private"]},
-    "proxy": {"geosite": ["geolocation-!cn"]},
-    "socialmedia": {"geosite": ["category-social-media-!cn"]},
-    "socialmedia-cn": {"geosite": ["category-social-media-cn"]},
-    "spotify": {"geosite": ["spotify"]},
-    "telegram": {"geosite": ["telegram"], "geoip": ["telegram"]},
-    "tiktok": {"geosite": ["tiktok"]},
-    "twitch": {"geosite": ["twitch"]},
-    "twitter": {"geosite": ["twitter"]},
-    "youtube": {"geosite": ["youtube"]},
-    "adrules": {"geosite": ["category-ads-all"]},
-}
-
-# Hand-written, original: domains that should bypass Fake-IP so the client
-# resolves them to real addresses (LAN, NTP, connectivity checks, push).
-FAKE_IP_FILTER = [
-    "+.lan",
-    "+.local",
-    "+.home.arpa",
-    "+.direct",
-    "localhost",
-    "+.msftconnecttest.com",
-    "+.msftncsi.com",
-    "+.push.apple.com",
-    "+.pool.ntp.org",
-    "time.apple.com",
-    "time.windows.com",
-    "+.stun.*.*",
-    "keyword:stun",
-    "+.srv.nintendo.net",
-    "+.xboxlive.com",
-    "+.battle.net",
+# Directories that contain only generated files. They are cleared before
+# each build so removed/renamed categories do not leave stale outputs.
+GENERATED_DIRS = [
+    ROOT / "meta",
+    ROOT / "meta" / "domain",
+    ROOT / "meta" / "ipcidr",
+    ROOT / "surge",
+    ROOT / "loon",
+    ROOT / "shadowrocket",
+    ROOT / "quantumultx",
+    ROOT / "egern",
+    ROOT / "singbox",
 ]
 
-# Categories with more rules than this skip the duplicated classical copies
-# (surge/loon/shadowrocket/quantumultx/egern) to keep the repo small.
-# Those clients can reference meta/<name>.list directly: the classical
-# RULE-SET syntax is the same. meta + singbox outputs are always written.
-LARGE_THRESHOLD = 4000
+KNOWN_FORMATS = {
+    "meta", "meta-domain", "meta-ipcidr",
+    "surge", "loon", "shadowrocket", "quantumultx", "egern", "singbox",
+}
+
+
+def fail(message):
+    raise SystemExit(f"error: {message}")
+
+
+def load_config():
+    if not CONFIG_PATH.is_file():
+        fail(f"config not found: {CONFIG_PATH.relative_to(ROOT)}")
+    try:
+        config = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        fail(f"config/categories.json is not valid JSON: {exc}")
+    categories = config.get("categories")
+    if not isinstance(categories, list) or not categories:
+        fail("config/categories.json: 'categories' must be a non-empty list")
+    seen = set()
+    for entry in categories:
+        name = entry.get("name")
+        if not name or not isinstance(name, str):
+            fail(f"config/categories.json: category without a name: {entry!r}")
+        if name in seen:
+            fail(f"config/categories.json: duplicate category name {name!r}")
+        seen.add(name)
+        formats = entry.get("formats")
+        if not isinstance(formats, list) or not formats:
+            fail(f"category {name!r}: 'formats' must be a non-empty list")
+        unknown = set(formats) - KNOWN_FORMATS
+        if unknown:
+            fail(f"category {name!r}: unknown format(s) {sorted(unknown)}; "
+                 f"known formats: {sorted(KNOWN_FORMATS)}")
+        if not (entry.get("geosite") or entry.get("geoip") or entry.get("custom")):
+            fail(f"category {name!r}: needs at least one of geosite/geoip/custom")
+    return sorted(categories, key=lambda e: e["name"])
 
 
 def fetch(url):
@@ -139,6 +126,51 @@ def parse_geoip(text, acc):
             print(f"  warn: skipping invalid CIDR {line!r}", file=sys.stderr)
             continue
         acc["ip4" if net.version == 4 else "ip6"].add(str(net))
+
+
+def parse_custom(text, acc, source_name):
+    """Parse a hand-written custom/<category>.list file into acc.
+
+    Accepts classical lines (DOMAIN-SUFFIX/DOMAIN/DOMAIN-KEYWORD/IP-CIDR/
+    IP-CIDR6, extra parameters such as no-resolve are ignored) and geosite
+    lines (+.domain, full:domain, keyword:foo). Bad lines warn and skip.
+    """
+    added = 0
+    for lineno, raw in enumerate(text.splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        upper = line.upper()
+        handled = True
+        if upper.startswith(("DOMAIN-SUFFIX,", "DOMAIN,", "DOMAIN-KEYWORD,",
+                             "IP-CIDR,", "IP-CIDR6,")):
+            kind, _, rest = line.partition(",")
+            value = rest.split(",")[0].strip().lower()
+            kind = kind.upper()
+            if kind == "DOMAIN-SUFFIX":
+                acc["suffix"].add(value)
+            elif kind == "DOMAIN":
+                acc["domain"].add(value)
+            elif kind == "DOMAIN-KEYWORD":
+                acc["keyword"].add(value)
+            else:
+                try:
+                    net = ipaddress.ip_network(value, strict=False)
+                except ValueError:
+                    print(f"  warn: {source_name}:{lineno}: invalid CIDR {value!r}, skipped",
+                          file=sys.stderr)
+                    handled = False
+                else:
+                    acc["ip4" if net.version == 4 else "ip6"].add(str(net))
+        elif line.startswith(("+.", "full:", "keyword:")):
+            parse_geosite(line, acc)
+        else:
+            print(f"  warn: {source_name}:{lineno}: unrecognized line {line!r}, skipped",
+                  file=sys.stderr)
+            handled = False
+        if handled:
+            added += 1
+    return added
 
 
 def new_acc():
@@ -229,7 +261,17 @@ def write(path, content):
     path.write_text(content, encoding="utf-8")
 
 
-def build_category(name, spec):
+def clean_generated():
+    for directory in GENERATED_DIRS:
+        if not directory.is_dir():
+            continue
+        for path in directory.iterdir():
+            if path.is_file() and path.suffix in (".list", ".yaml", ".json"):
+                path.unlink()
+
+
+def build_category(spec):
+    name = spec["name"]
     acc = new_acc()
     sources = []
     for gs in spec.get("geosite", []):
@@ -246,50 +288,82 @@ def build_category(name, spec):
             sources.append(f"geoip:{gi}")
         except Exception as exc:
             print(f"  warn: fetch failed {url}: {exc}", file=sys.stderr)
-    for line in spec.get("inline", []):
-        parse_geosite(line, acc)
-    if spec.get("inline"):
-        sources.append("inline (hand-written)")
+
+    # Hand-written overrides: the explicit 'custom' file from the config,
+    # plus custom/<name>.list if it exists (same file is only read once).
+    custom_paths = []
+    if spec.get("custom"):
+        custom_paths.append(ROOT / spec["custom"])
+    auto_custom = CUSTOM_DIR / f"{name}.list"
+    if auto_custom not in custom_paths:
+        custom_paths.append(auto_custom)
+    for path in custom_paths:
+        if path.is_file():
+            added = parse_custom(path.read_text(encoding="utf-8"), acc,
+                                 str(path.relative_to(ROOT)))
+            if added:
+                sources.append(f"custom:{path.relative_to(ROOT)}")
+        elif spec.get("custom") and path == ROOT / spec["custom"]:
+            fail(f"category {name!r}: custom file not found: {spec['custom']}")
 
     rules = sorted_rules(acc)
     total = count(rules)
     if total == 0:
-        raise SystemExit(f"error: category {name!r} ended up empty; aborting")
+        fail(f"category {name!r} ended up empty "
+             f"(sources tried: {', '.join(sources) or 'none'}); aborting "
+             "so an empty rule set is never committed")
     if acc["regexp_skipped"]:
         print(f"  note: {name}: skipped {acc['regexp_skipped']} regexp entries (not portable)")
 
+    formats = set(spec["formats"])
     classical = "\n".join(classical_lines(rules)) + "\n"
-    write(ROOT / "meta" / f"{name}.list", classical)
-    domain_items = [f"+.{d}" for d in rules["suffix"]] + rules["domain"]
-    if domain_items:
-        write(ROOT / "meta" / "domain" / f"{name}.yaml", yaml_payload(sorted(domain_items)))
-    ip_items = rules["ip4"] + rules["ip6"]
-    if ip_items:
-        write(ROOT / "meta" / "ipcidr" / f"{name}.yaml", yaml_payload(ip_items))
-    write(ROOT / "singbox" / f"{name}.json", singbox_json(rules))
-
-    if total <= LARGE_THRESHOLD:
-        for client in ("surge", "loon", "shadowrocket"):
+    if "meta" in formats:
+        write(ROOT / "meta" / f"{name}.list", classical)
+    if "meta-domain" in formats:
+        domain_items = [f"+.{d}" for d in rules["suffix"]] + rules["domain"]
+        if domain_items:
+            write(ROOT / "meta" / "domain" / f"{name}.yaml",
+                  yaml_payload(sorted(domain_items)))
+    if "meta-ipcidr" in formats:
+        ip_items = rules["ip4"] + rules["ip6"]
+        if ip_items:
+            write(ROOT / "meta" / "ipcidr" / f"{name}.yaml", yaml_payload(ip_items))
+    if "singbox" in formats:
+        write(ROOT / "singbox" / f"{name}.json", singbox_json(rules))
+    for client in ("surge", "loon", "shadowrocket"):
+        if client in formats:
             write(ROOT / client / f"{name}.list", classical)
-        write(ROOT / "quantumultx" / f"{name}.list", "\n".join(quanx_lines(rules)) + "\n")
+    if "quantumultx" in formats:
+        write(ROOT / "quantumultx" / f"{name}.list",
+              "\n".join(quanx_lines(rules)) + "\n")
+    if "egern" in formats:
         write(ROOT / "egern" / f"{name}.yaml", egern_yaml(rules))
-    else:
-        print(f"  note: {name}: {total} rules > {LARGE_THRESHOLD}, "
-              "skipping duplicated surge/loon/shadowrocket/quantumultx/egern copies")
 
     return total, sources
 
 
 def main():
-    summary = {}
-    cats = dict(CATEGORIES)
-    cats["fake-ip-filter"] = {"inline": FAKE_IP_FILTER}
-    for name in sorted(cats):
-        total, sources = build_category(name, cats[name])
-        summary[name] = {"count": total, "sources": sources}
-        print(f"{name}: {total} rules ({', '.join(sources)})")
-    write(ROOT / "summary.json", json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
-    print(f"done: {len(summary)} categories, {sum(v['count'] for v in summary.values())} rules total")
+    categories = load_config()
+    clean_generated()
+    summary_categories = {}
+    for spec in categories:
+        total, sources = build_category(spec)
+        summary_categories[spec["name"]] = {
+            "description": spec.get("description", ""),
+            "count": total,
+            "sources": sources,
+            "formats": spec["formats"],
+        }
+        print(f"{spec['name']}: {total} rules ({', '.join(sources)})")
+    summary = {
+        "generated_at": datetime.datetime.now(datetime.timezone.utc).date().isoformat(),
+        "total_rules": sum(v["count"] for v in summary_categories.values()),
+        "categories": summary_categories,
+    }
+    write(ROOT / "summary.json",
+          json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
+    print(f"done: {len(summary_categories)} categories, "
+          f"{summary['total_rules']} rules total")
 
 
 if __name__ == "__main__":
