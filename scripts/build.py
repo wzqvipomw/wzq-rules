@@ -2,8 +2,10 @@
 """Build multi-client proxy rule sets from public upstream lists.
 
 Category definitions live in config/categories.json (name, description,
-geosite/geoip sources, formats to generate). Rule data comes from
-MetaCubeX/meta-rules-dat (meta branch, text lists); hand-written additions
+geosite/geoip/remote sources, formats to generate). Rule data comes from
+MetaCubeX/meta-rules-dat (meta branch, text lists) and from the public
+remote lists named per category (SukkaLab/ruleset.skk.moe mirror of
+SukkaW/Surge, Aethersailor/Custom_OpenClash_Rules); hand-written additions
 in custom/<category>.list are merged into the matching category.
 
 Usage: python3 scripts/build.py
@@ -76,8 +78,18 @@ def load_config():
         if unknown:
             fail(f"category {name!r}: unknown format(s) {sorted(unknown)}; "
                  f"known formats: {sorted(KNOWN_FORMATS)}")
-        if not (entry.get("geosite") or entry.get("geoip") or entry.get("custom")):
-            fail(f"category {name!r}: needs at least one of geosite/geoip/custom")
+        remote = entry.get("remote", [])
+        if not isinstance(remote, list):
+            fail(f"category {name!r}: 'remote' must be a list")
+        for src in remote:
+            if not isinstance(src, dict) or not str(src.get("url", "")).startswith(
+                    ("https://", "http://")):
+                fail(f"category {name!r}: remote source needs an http(s) 'url': {src!r}")
+            if src.get("format", "classical") not in ("classical", "domainset"):
+                fail(f"category {name!r}: remote format must be classical/domainset: {src!r}")
+        if not (entry.get("geosite") or entry.get("geoip") or entry.get("custom")
+                or remote):
+            fail(f"category {name!r}: needs at least one of geosite/geoip/custom/remote")
     return sorted(categories, key=lambda e: e["name"])
 
 
@@ -171,6 +183,65 @@ def parse_custom(text, acc, source_name):
         if handled:
             added += 1
     return added
+
+
+def parse_remote(text, acc, fmt):
+    """Parse a public remote rule list into acc. Returns (added, skipped).
+
+    fmt 'classical': DOMAIN-SUFFIX/DOMAIN/DOMAIN-KEYWORD/IP-CIDR/IP-CIDR6
+    lines (extra parameters such as no-resolve are ignored); plain and
+    '+.' domain lines are also accepted. Other rule types that this
+    multi-client model cannot represent (PROCESS-NAME, DOMAIN-WILDCARD,
+    URL-REGEX, ...) are skipped and counted by type.
+    fmt 'domainset': '+.example.com' suffix lines and plain exact domains
+    (Sukka domainset / geosite text style).
+    """
+    added = 0
+    skipped = {}
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if fmt == "domainset":
+            if line.startswith("+."):
+                acc["suffix"].add(line[2:].lower())
+            elif "," not in line and " " not in line:
+                acc["domain"].add(line.lower())
+            else:
+                skipped["domainset-other"] = skipped.get("domainset-other", 0) + 1
+                continue
+            added += 1
+            continue
+        kind, sep, rest = line.partition(",")
+        kind = kind.strip().upper()
+        if sep and kind in ("DOMAIN-SUFFIX", "DOMAIN", "DOMAIN-KEYWORD",
+                            "IP-CIDR", "IP-CIDR6"):
+            value = rest.split(",")[0].strip().lower()
+            if kind == "DOMAIN-SUFFIX":
+                acc["suffix"].add(value)
+            elif kind == "DOMAIN":
+                acc["domain"].add(value)
+            elif kind == "DOMAIN-KEYWORD":
+                acc["keyword"].add(value)
+            else:
+                try:
+                    net = ipaddress.ip_network(value, strict=False)
+                except ValueError:
+                    skipped["invalid-cidr"] = skipped.get("invalid-cidr", 0) + 1
+                    continue
+                acc["ip4" if net.version == 4 else "ip6"].add(str(net))
+            added += 1
+        elif line.startswith("+."):
+            acc["suffix"].add(line[2:].lower())
+            added += 1
+        elif sep:
+            skipped[kind or "unknown"] = skipped.get(kind or "unknown", 0) + 1
+        elif " " not in line:
+            acc["domain"].add(line.lower())
+            added += 1
+        else:
+            skipped["unrecognized"] = skipped.get("unrecognized", 0) + 1
+    return added, skipped
 
 
 def new_acc():
@@ -288,6 +359,21 @@ def build_category(spec):
             sources.append(f"geoip:{gi}")
         except Exception as exc:
             print(f"  warn: fetch failed {url}: {exc}", file=sys.stderr)
+
+    for src in spec.get("remote", []):
+        url = src["url"]
+        label = src.get("label") or url
+        try:
+            added, skipped = parse_remote(fetch(url), acc,
+                                          src.get("format", "classical"))
+        except Exception as exc:  # keep going; empty check happens later
+            print(f"  warn: fetch failed {url}: {exc}", file=sys.stderr)
+            continue
+        sources.append(label)
+        if skipped:
+            detail = ", ".join(f"{k} x{v}" for k, v in sorted(skipped.items()))
+            print(f"  note: {name}: {label}: skipped {sum(skipped.values())} "
+                  f"non-portable/bad lines ({detail})")
 
     # Hand-written overrides: the explicit 'custom' file from the config,
     # plus custom/<name>.list if it exists (same file is only read once).
