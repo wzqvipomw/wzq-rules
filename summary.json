@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-22",
-  "total_rules": 159408,
+  "total_rules": 173759,
   "categories": {
     "abema": {
       "description": "AbemaTV",
@@ -129,10 +129,13 @@
       ]
     },
     "cdn": {
-      "description": "CDN 静态资源",
-      "count": 197,
+      "description": "CDN 静态资源（MetaCubeX + Sukka 合并）",
+      "count": 4913,
       "sources": [
-        "geosite:category-cdn-!cn"
+        "geosite:category-cdn-!cn",
+        "sukka:domainset/cdn.txt",
+        "sukka:non_ip/cdn.txt",
+        "sukka:ip/cdn.txt"
       ],
       "formats": [
         "meta",
@@ -281,6 +284,24 @@
         "singbox"
       ]
     },
+    "encrypted-dns": {
+      "description": "加密 DNS DoH/DoT（Aethersailor）",
+      "count": 5370,
+      "sources": [
+        "aethersailor:rule/Encrypted_DNS.list"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
     "fake-ip-filter": {
       "description": "Fake-IP 过滤（手写，见 custom/fake-ip-filter.list）",
       "count": 16,
@@ -322,6 +343,24 @@
       "count": 114,
       "sources": [
         "geosite:category-forums"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "game-download-cdn": {
+      "description": "游戏下载 CDN（Aethersailor）",
+      "count": 517,
+      "sources": [
+        "aethersailor:rule/Game_Download_CDN.list"
       ],
       "formats": [
         "meta",
@@ -614,11 +653,173 @@
         "singbox"
       ]
     },
+    "sogouinput": {
+      "description": "搜狗输入法拦截（Sukka）",
+      "count": 9,
+      "sources": [
+        "sukka:non_ip/sogouinput.txt"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "speedtest": {
+      "description": "测速域名（Sukka）",
+      "count": 3577,
+      "sources": [
+        "sukka:domainset/speedtest.txt"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
     "spotify": {
       "description": "Spotify",
       "count": 28,
       "sources": [
         "geosite:spotify"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "steam-cdn": {
+      "description": "Steam CDN（Aethersailor）",
+      "count": 26,
+      "sources": [
+        "aethersailor:rule/Steam_CDN.list"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "stream-eu": {
+      "description": "流媒体·欧洲（Sukka）",
+      "count": 8,
+      "sources": [
+        "sukka:non_ip/stream_eu.txt"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "stream-hk": {
+      "description": "流媒体·香港（Sukka）",
+      "count": 29,
+      "sources": [
+        "sukka:non_ip/stream_hk.txt"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "stream-jp": {
+      "description": "流媒体·日本（Sukka）",
+      "count": 25,
+      "sources": [
+        "sukka:non_ip/stream_jp.txt"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "stream-kr": {
+      "description": "流媒体·韩国（Sukka）",
+      "count": 2,
+      "sources": [
+        "sukka:non_ip/stream_kr.txt"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "stream-tw": {
+      "description": "流媒体·台湾（Sukka）",
+      "count": 33,
+      "sources": [
+        "sukka:non_ip/stream_tw.txt"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "stream-us": {
+      "description": "流媒体·北美（Sukka）",
+      "count": 39,
+      "sources": [
+        "sukka:non_ip/stream_us.txt"
       ],
       "formats": [
         "meta",
