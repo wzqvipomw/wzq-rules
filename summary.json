@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22",
+  "generated_at": "2026-12-23",
   "total_rules": 173759,
   "categories": {
     "abema": {
@@ -286,7 +286,7 @@
     },
     "encrypted-dns": {
       "description": "加密 DNS DoH/DoT（Aethersailor）",
-      "count": 5370,
+      "count": 5368,
       "sources": [
         "aethersailor:rule/Encrypted_DNS.list"
       ],
@@ -673,7 +673,7 @@
     },
     "speedtest": {
       "description": "测速域名（Sukka）",
-      "count": 3577,
+      "count": 3579,
       "sources": [
         "sukka:domainset/speedtest.txt"
       ],

@@ -1,0 +1,12 @@
+no_resolve: true
+domain_suffix_set:
+  - 'account.sogou.com'
+  - 'beacon.qq.com'
+  - 'get.sogou.com'
+  - 'ime.sogou.com'
+  - 'macime.sogou.com'
+  - 'pinyin.sogou.com'
+  - 'sginput.qq.com'
+  - 'shouji.sogou.com'
+domain_set:
+  - 'oth.str.mdt.qq.com'

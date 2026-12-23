@@ -1,0 +1,12 @@
+no_resolve: true
+domain_suffix_set:
+  - 'bbc.co.uk'
+  - 'bbci.co.uk'
+  - 'itv.com'
+  - 'tvlicensing.co.uk'
+domain_set:
+  - 'bbc.mp-pxcdn.com'
+  - 'itvpnpmobile-a.akamaihd.net'
+domain_keyword_set:
+  - 'bbcfmt'
+  - 'uk-live'
