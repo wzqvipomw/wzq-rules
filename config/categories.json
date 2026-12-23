@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "comment": "Category definitions for scripts/build.py. formats: meta, meta-domain, meta-ipcidr, surge, loon, shadowrocket, quantumultx, egern, singbox. Large categories (cn/proxy/gfw/cncidr) omit duplicated classical copies for other clients to keep the repo small; those clients can reference meta/<name>.list directly.",
+  "comment": "Category definitions for scripts/build.py. formats: meta, meta-domain, meta-ipcidr, surge, loon, shadowrocket, quantumultx, egern, singbox. Large categories (cn/proxy/gfw/cncidr) omit duplicated classical copies for other clients to keep the repo small; those clients can reference meta/<name>.list directly. remote sources: public lists fetched as-is; format classical = DOMAIN-SUFFIX/DOMAIN/IP-CIDR lines, domainset = '+.domain' suffix + plain exact domains.",
   "categories": [
     {
       "name": "abema",
@@ -130,7 +130,7 @@
     },
     {
       "name": "cdn",
-      "description": "CDN 静态资源",
+      "description": "CDN 静态资源（MetaCubeX + Sukka 合并）",
       "geosite": [
         "category-cdn-!cn"
       ],
@@ -144,6 +144,23 @@
         "quantumultx",
         "egern",
         "singbox"
+      ],
+      "remote": [
+        {
+          "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/Clash/domainset/cdn.txt",
+          "format": "domainset",
+          "label": "sukka:domainset/cdn.txt"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/Clash/non_ip/cdn.txt",
+          "format": "classical",
+          "label": "sukka:non_ip/cdn.txt"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/Clash/ip/cdn.txt",
+          "format": "classical",
+          "label": "sukka:ip/cdn.txt"
+        }
       ]
     },
     {
@@ -284,6 +301,28 @@
       ]
     },
     {
+      "name": "encrypted-dns",
+      "description": "加密 DNS DoH/DoT（Aethersailor）",
+      "remote": [
+        {
+          "url": "https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/rule/Encrypted_DNS.list",
+          "format": "classical",
+          "label": "aethersailor:rule/Encrypted_DNS.list"
+        }
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    {
       "name": "fake-ip-filter",
       "description": "Fake-IP 过滤（手写，见 custom/fake-ip-filter.list）",
       "custom": "custom/fake-ip-filter.list",
@@ -322,6 +361,28 @@
       "description": "海外论坛",
       "geosite": [
         "category-forums"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    {
+      "name": "game-download-cdn",
+      "description": "游戏下载 CDN（Aethersailor）",
+      "remote": [
+        {
+          "url": "https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/rule/Game_Download_CDN.list",
+          "format": "classical",
+          "label": "aethersailor:rule/Game_Download_CDN.list"
+        }
       ],
       "formats": [
         "meta",
@@ -617,10 +678,208 @@
       ]
     },
     {
+      "name": "sogouinput",
+      "description": "搜狗输入法拦截（Sukka）",
+      "remote": [
+        {
+          "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/Clash/non_ip/sogouinput.txt",
+          "format": "classical",
+          "label": "sukka:non_ip/sogouinput.txt"
+        }
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    {
+      "name": "speedtest",
+      "description": "测速域名（Sukka）",
+      "remote": [
+        {
+          "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/Clash/domainset/speedtest.txt",
+          "format": "domainset",
+          "label": "sukka:domainset/speedtest.txt"
+        }
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    {
       "name": "spotify",
       "description": "Spotify",
       "geosite": [
         "spotify"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    {
+      "name": "steam-cdn",
+      "description": "Steam CDN（Aethersailor）",
+      "remote": [
+        {
+          "url": "https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/rule/Steam_CDN.list",
+          "format": "classical",
+          "label": "aethersailor:rule/Steam_CDN.list"
+        }
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    {
+      "name": "stream-eu",
+      "description": "流媒体·欧洲（Sukka）",
+      "remote": [
+        {
+          "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/Clash/non_ip/stream_eu.txt",
+          "format": "classical",
+          "label": "sukka:non_ip/stream_eu.txt"
+        }
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    {
+      "name": "stream-hk",
+      "description": "流媒体·香港（Sukka）",
+      "remote": [
+        {
+          "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/Clash/non_ip/stream_hk.txt",
+          "format": "classical",
+          "label": "sukka:non_ip/stream_hk.txt"
+        }
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    {
+      "name": "stream-jp",
+      "description": "流媒体·日本（Sukka）",
+      "remote": [
+        {
+          "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/Clash/non_ip/stream_jp.txt",
+          "format": "classical",
+          "label": "sukka:non_ip/stream_jp.txt"
+        }
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    {
+      "name": "stream-kr",
+      "description": "流媒体·韩国（Sukka）",
+      "remote": [
+        {
+          "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/Clash/non_ip/stream_kr.txt",
+          "format": "classical",
+          "label": "sukka:non_ip/stream_kr.txt"
+        }
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    {
+      "name": "stream-tw",
+      "description": "流媒体·台湾（Sukka）",
+      "remote": [
+        {
+          "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/Clash/non_ip/stream_tw.txt",
+          "format": "classical",
+          "label": "sukka:non_ip/stream_tw.txt"
+        }
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    {
+      "name": "stream-us",
+      "description": "流媒体·北美（Sukka）",
+      "remote": [
+        {
+          "url": "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/Clash/non_ip/stream_us.txt",
+          "format": "classical",
+          "label": "sukka:non_ip/stream_us.txt"
+        }
       ],
       "formats": [
         "meta",
