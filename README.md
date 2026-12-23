@@ -1,6 +1,6 @@
 # wzq-rules
 
-个人使用的代理分流规则集，面向 mihomo / OpenClash、Surge、Loon、Shadowrocket、Quantumult X、Egern 和 sing-box。共 41 个分类，每天北京时间 07:30 由 GitHub Actions 从上游自动更新。
+个人使用的代理分流规则集，面向 mihomo / OpenClash、Surge、Loon、Shadowrocket、Quantumult X、Egern 和 sing-box。共 52 个分类，每天北京时间 07:30 由 GitHub Actions 从上游自动更新。
 
 规则数据由 `scripts/build.py` 按 `config/categories.json` 的分类定义，从上游公开列表拉取、去重排序并转换格式；`custom/` 下的手写规则会合并进对应分类。本仓库只做聚合与格式转换，规则质量取决于上游。
 
@@ -65,7 +65,7 @@ summary.json            最近一次构建的日期与各分类规则数统计
 | `apple-cn` | Apple 大陆可直连 | 304 | geosite:apple@cn |
 | `bahamut` | 巴哈姆特 | 5 | geosite:bahamut |
 | `bilibili` | 哔哩哔哩 | 53 | geosite:bilibili |
-| `cdn` | CDN 静态资源 | 197 | geosite:category-cdn-!cn |
+| `cdn` | CDN 静态资源（MetaCubeX + Sukka 合并） | 4913 | geosite:category-cdn-!cn, sukka:domainset/cdn.txt, sukka:non_ip/cdn.txt, sukka:ip/cdn.txt |
 | `cloudflare` | Cloudflare（域名+IP） | 986 | geosite:cloudflare, geoip:cloudflare |
 | `cn` | 大陆域名 | 110177 | geosite:cn |
 | `cncidr` | 大陆 IP 段 | 5427 | geoip:cn |
@@ -74,9 +74,11 @@ summary.json            最近一次构建的日期与各分类规则数统计
 | `disney` | Disney+ | 224 | geosite:disney |
 | `douyin` | 抖音 | 71 | geosite:douyin |
 | `ecommerce` | 海外电商 | 1332 | geosite:category-ecommerce |
-| `fake-ip-filter` | Fake-IP 过滤（手写，见 custom/fake-ip-filter.list） | 16 | custom/fake-ip-filter.list |
+| `encrypted-dns` | 加密 DNS DoH/DoT（Aethersailor） | 5370 | aethersailor:rule/Encrypted_DNS.list |
+| `fake-ip-filter` | Fake-IP 过滤（手写，见 custom/fake-ip-filter.list） | 16 | custom:custom/fake-ip-filter.list |
 | `finance` | 金融服务 | 1277 | geosite:category-finance |
 | `forum` | 海外论坛 | 114 | geosite:category-forums |
+| `game-download-cdn` | 游戏下载 CDN（Aethersailor） | 517 | aethersailor:rule/Game_Download_CDN.list |
 | `games` | 游戏平台 | 1103 | geosite:category-games |
 | `games-cn` | 游戏大陆可直连 | 37 | geosite:category-games@cn |
 | `gfw` | GFW 屏蔽域名 | 4474 | geosite:gfw |
@@ -93,7 +95,16 @@ summary.json            最近一次构建的日期与各分类规则数统计
 | `proxy` | 海外需代理域名（geolocation-!cn） | 26855 | geosite:geolocation-!cn |
 | `socialmedia` | 海外社交媒体 | 627 | geosite:category-social-media-!cn |
 | `socialmedia-cn` | 国内社交媒体 | 57 | geosite:category-social-media-cn |
+| `sogouinput` | 搜狗输入法拦截（Sukka） | 9 | sukka:non_ip/sogouinput.txt |
+| `speedtest` | 测速域名（Sukka） | 3577 | sukka:domainset/speedtest.txt |
 | `spotify` | Spotify | 28 | geosite:spotify |
+| `steam-cdn` | Steam CDN（Aethersailor） | 26 | aethersailor:rule/Steam_CDN.list |
+| `stream-eu` | 流媒体·欧洲（Sukka） | 8 | sukka:non_ip/stream_eu.txt |
+| `stream-hk` | 流媒体·香港（Sukka） | 29 | sukka:non_ip/stream_hk.txt |
+| `stream-jp` | 流媒体·日本（Sukka） | 25 | sukka:non_ip/stream_jp.txt |
+| `stream-kr` | 流媒体·韩国（Sukka） | 2 | sukka:non_ip/stream_kr.txt |
+| `stream-tw` | 流媒体·台湾（Sukka） | 33 | sukka:non_ip/stream_tw.txt |
+| `stream-us` | 流媒体·北美（Sukka） | 39 | sukka:non_ip/stream_us.txt |
 | `telegram` | Telegram（域名+IP） | 33 | geosite:telegram, geoip:telegram |
 | `tiktok` | TikTok | 40 | geosite:tiktok |
 | `twitch` | Twitch | 35 | geosite:twitch |
@@ -107,6 +118,8 @@ summary.json            最近一次构建的日期与各分类规则数统计
 ## 数据来源与许可
 
 - 主要来源：[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)（GPL-3.0，`meta` 分支的 geosite / geoip 文本列表）
+- 流媒体地区拆分（`stream-*`）、`speedtest`、`sogouinput` 及 `cdn` 的一部分：[SukkaW/Surge](https://github.com/SukkaW/Surge)（AGPL-3.0），经其 GitHub 镜像 [SukkaLab/ruleset.skk.moe](https://github.com/SukkaLab/ruleset.skk.moe) 拉取
+- `steam-cdn`、`game-download-cdn`、`encrypted-dns`：[Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules)（CC BY-SA 4.0，`rule/` 目录）
 - `custom/` 下为手写规则
 - 本仓库以 GPL-3.0 发布，见 [`LICENSE`](LICENSE)；来源与附带脚本出处见 [`NOTICE.md`](NOTICE.md)
 
