@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-23",
-  "total_rules": 173759,
+  "total_rules": 173798,
   "categories": {
     "abema": {
       "description": "AbemaTV",
@@ -673,7 +673,7 @@
     },
     "speedtest": {
       "description": "测速域名（Sukka）",
-      "count": 3579,
+      "count": 3618,
       "sources": [
         "sukka:domainset/speedtest.txt"
       ],
