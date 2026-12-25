@@ -1272,8 +1272,6 @@ domain_suffix_set:
   - 'zenit.ru'
   - 'ziraatbank.ru'
 domain_set:
-  - 'edu.tinkoff.ru'
-  - 'education.tbank.ru'
   - 'standchartbank.sc.omtrdc.net'
   - 'standchartbank.tt.omtrdc.net'
   - 'venmo.s3.amazonaws.com'

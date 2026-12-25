@@ -1442,7 +1442,6 @@ HOST,api-edge.apps.apple.com
 HOST,app-site-association.cdn-apple.com
 HOST,appldnld.apple.com
 HOST,appldnld.g.aaplimg.com
-HOST,apple-tv-plus-press.apple.com
 HOST,appleid.cdn-apple.com
 HOST,appleworldwidedeveloper.hb-api.omtrdc.net
 HOST,appleworldwidedeveloper.sc.omtrdc.net
@@ -1529,8 +1528,6 @@ HOST,gspe85-cn-ssl.ls.apple.com
 HOST,guzzoni-apple-com.v.aaplimg.com
 HOST,guzzoni.apple.com
 HOST,guzzoni.smoot.apple.com
-HOST,hls-amt.itunes.apple.com
-HOST,hls.itunes.apple.com
 HOST,images.apple.com.edgekey.net.globalredir.akadns.net
 HOST,inappcheck-cn.itunes-apple.com.akadns.net
 HOST,inappcheck-lb.itunes-apple.com.akadns.net
@@ -1653,13 +1650,11 @@ HOST,tf-feedback.itunes.apple.com
 HOST,tj-pod1-smp-device.apple.com
 HOST,tj-pod2-smp-device.apple.com
 HOST,tj-pod3-smp-device.apple.com
-HOST,tv.applemusic.com
 HOST,universal-activity-service.itunes.apple.com
 HOST,updates-http.cdn-apple.com
 HOST,updates-http.cdn-apple.com.akadns.net
 HOST,updates.cdn-apple.com
 HOST,upp.itunes.apple.com
-HOST,uts-api.itunes.apple.com
 HOST,valid.apple.com
 HOST,valid.origin-apple.com.akadns.net
 HOST,weather-data.apple.com

@@ -221,7 +221,5 @@ domain_suffix_set:
 domain_set:
   - 'disney.my.sentry.io'
   - 'disneyplus.com.ssl.sc.omtrdc.net'
-  - 'espn.api.edge.bamgrid.com'
   - 'espn.hb.omtrdc.net'
   - 'espndotcom.tt.omtrdc.net'
-  - 'hulu.playback.edge.bamgrid.com'

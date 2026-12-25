@@ -31,10 +31,8 @@ HOST-SUFFIX,octocaptcha.com
 HOST-SUFFIX,opensource.guide
 HOST-SUFFIX,repo.new
 HOST-SUFFIX,thegithubshop.com
-HOST,copilot-proxy.githubusercontent.com
 HOST,copilot-telemetry-service.githubusercontent.com
 HOST,copilot-telemetry.githubusercontent.com
-HOST,copilot-workspace.githubnext.com
 HOST,copilotprodattachments.blob.core.windows.net
 HOST,github-api.arkoselabs.com
 HOST,github-cloud.s3.amazonaws.com

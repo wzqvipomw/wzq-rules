@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23",
-  "total_rules": 173798,
+  "generated_at": "2026-12-25",
+  "total_rules": 172288,
   "categories": {
     "abema": {
       "description": "AbemaTV",
@@ -40,7 +40,7 @@
     },
     "ai": {
       "description": "AI 服务（OpenAI、Claude、Gemini、Copilot 等）",
-      "count": 250,
+      "count": 253,
       "sources": [
         "geosite:category-ai-!cn"
       ],
@@ -58,7 +58,7 @@
     },
     "apple": {
       "description": "Apple 服务",
-      "count": 1673,
+      "count": 1668,
       "sources": [
         "geosite:apple"
       ],
@@ -130,7 +130,7 @@
     },
     "cdn": {
       "description": "CDN 静态资源（MetaCubeX + Sukka 合并）",
-      "count": 4913,
+      "count": 4914,
       "sources": [
         "geosite:category-cdn-!cn",
         "sukka:domainset/cdn.txt",
@@ -151,7 +151,7 @@
     },
     "cloudflare": {
       "description": "Cloudflare（域名+IP）",
-      "count": 986,
+      "count": 990,
       "sources": [
         "geosite:cloudflare",
         "geoip:cloudflare"
@@ -170,7 +170,7 @@
     },
     "cn": {
       "description": "大陆域名",
-      "count": 110177,
+      "count": 108629,
       "sources": [
         "geosite:cn"
       ],
@@ -183,7 +183,7 @@
     },
     "cncidr": {
       "description": "大陆 IP 段",
-      "count": 5427,
+      "count": 5404,
       "sources": [
         "geoip:cn"
       ],
@@ -196,7 +196,7 @@
     },
     "crypto": {
       "description": "加密货币交易所",
-      "count": 247,
+      "count": 248,
       "sources": [
         "geosite:category-cryptocurrency"
       ],
@@ -232,7 +232,7 @@
     },
     "disney": {
       "description": "Disney+",
-      "count": 224,
+      "count": 222,
       "sources": [
         "geosite:disney"
       ],
@@ -268,7 +268,7 @@
     },
     "ecommerce": {
       "description": "海外电商",
-      "count": 1332,
+      "count": 1331,
       "sources": [
         "geosite:category-ecommerce"
       ],
@@ -286,7 +286,7 @@
     },
     "encrypted-dns": {
       "description": "加密 DNS DoH/DoT（Aethersailor）",
-      "count": 5368,
+      "count": 5352,
       "sources": [
         "aethersailor:rule/Encrypted_DNS.list"
       ],
@@ -322,7 +322,7 @@
     },
     "finance": {
       "description": "金融服务",
-      "count": 1277,
+      "count": 1275,
       "sources": [
         "geosite:category-finance"
       ],
@@ -340,7 +340,7 @@
     },
     "forum": {
       "description": "海外论坛",
-      "count": 114,
+      "count": 115,
       "sources": [
         "geosite:category-forums"
       ],
@@ -376,7 +376,7 @@
     },
     "games": {
       "description": "游戏平台",
-      "count": 1103,
+      "count": 1216,
       "sources": [
         "geosite:category-games"
       ],
@@ -394,7 +394,7 @@
     },
     "games-cn": {
       "description": "游戏大陆可直连",
-      "count": 37,
+      "count": 35,
       "sources": [
         "geosite:category-games@cn"
       ],
@@ -425,7 +425,7 @@
     },
     "github": {
       "description": "GitHub",
-      "count": 66,
+      "count": 64,
       "sources": [
         "geosite:github"
       ],
@@ -443,7 +443,7 @@
     },
     "google": {
       "description": "Google 服务",
-      "count": 1088,
+      "count": 969,
       "sources": [
         "geosite:google"
       ],
@@ -479,7 +479,7 @@
     },
     "microsoft": {
       "description": "Microsoft 服务",
-      "count": 758,
+      "count": 713,
       "sources": [
         "geosite:microsoft"
       ],
@@ -533,7 +533,7 @@
     },
     "onedrive": {
       "description": "OneDrive",
-      "count": 16,
+      "count": 11,
       "sources": [
         "geosite:onedrive"
       ],
@@ -606,7 +606,7 @@
     },
     "proxy": {
       "description": "海外需代理域名（geolocation-!cn）",
-      "count": 26855,
+      "count": 26933,
       "sources": [
         "geosite:geolocation-!cn"
       ],
@@ -619,7 +619,7 @@
     },
     "socialmedia": {
       "description": "海外社交媒体",
-      "count": 627,
+      "count": 625,
       "sources": [
         "geosite:category-social-media-!cn"
       ],
@@ -637,7 +637,7 @@
     },
     "socialmedia-cn": {
       "description": "国内社交媒体",
-      "count": 57,
+      "count": 117,
       "sources": [
         "geosite:category-social-media-cn"
       ],
@@ -673,7 +673,7 @@
     },
     "speedtest": {
       "description": "测速域名（Sukka）",
-      "count": 3618,
+      "count": 3619,
       "sources": [
         "sukka:domainset/speedtest.txt"
       ],
