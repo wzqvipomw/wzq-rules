@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25",
-  "total_rules": 172288,
+  "generated_at": "2026-12-26",
+  "total_rules": 172422,
   "categories": {
     "abema": {
       "description": "AbemaTV",
@@ -303,9 +303,10 @@
       ]
     },
     "fake-ip-filter": {
-      "description": "Fake-IP 过滤（手写，见 custom/fake-ip-filter.list）",
-      "count": 16,
+      "description": "Fake-IP 过滤（手写 + Bett Rules fakeip-filter）",
+      "count": 126,
       "sources": [
+        "bett-rules:geo/geosite/fakeip-filter.list",
         "custom:custom/fake-ip-filter.list"
       ],
       "formats": [
@@ -412,7 +413,7 @@
     },
     "gfw": {
       "description": "GFW 屏蔽域名",
-      "count": 4474,
+      "count": 4475,
       "sources": [
         "geosite:gfw"
       ],
@@ -446,6 +447,24 @@
       "count": 969,
       "sources": [
         "geosite:google"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    "httpdns": {
+      "description": "HTTPDNS 拦截（Bett Rules）",
+      "count": 22,
+      "sources": [
+        "bett-rules:geo/geosite/httpdns.list"
       ],
       "formats": [
         "meta",
@@ -606,7 +625,7 @@
     },
     "proxy": {
       "description": "海外需代理域名（geolocation-!cn）",
-      "count": 26933,
+      "count": 26934,
       "sources": [
         "geosite:geolocation-!cn"
       ],
