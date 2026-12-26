@@ -324,7 +324,7 @@
     },
     {
       "name": "fake-ip-filter",
-      "description": "Fake-IP 过滤（手写，见 custom/fake-ip-filter.list）",
+      "description": "Fake-IP 过滤（手写 + Bett Rules fakeip-filter）",
       "custom": "custom/fake-ip-filter.list",
       "formats": [
         "meta",
@@ -336,6 +336,13 @@
         "quantumultx",
         "egern",
         "singbox"
+      ],
+      "remote": [
+        {
+          "url": "https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/fakeip-filter.list",
+          "format": "domainset",
+          "label": "bett-rules:geo/geosite/fakeip-filter.list"
+        }
       ]
     },
     {
@@ -973,6 +980,28 @@
       "description": "YouTube",
       "geosite": [
         "youtube"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    {
+      "name": "httpdns",
+      "description": "HTTPDNS 拦截（Bett Rules）",
+      "remote": [
+        {
+          "url": "https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/httpdns.list",
+          "format": "domainset",
+          "label": "bett-rules:geo/geosite/httpdns.list"
+        }
       ],
       "formats": [
         "meta",
