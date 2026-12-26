@@ -94,9 +94,18 @@ def load_config():
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+    last = None
+    for _ in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                text = resp.read().decode("utf-8", errors="replace")
+            if text.strip():
+                return text
+            last = ValueError("empty response")
+        except Exception as e:
+            last = e
+    raise last
 
 
 def parse_geosite(text, acc):
@@ -204,6 +213,8 @@ def parse_remote(text, acc, fmt):
             continue
         if fmt == "domainset":
             if line.startswith("+."):
+                acc["suffix"].add(line[2:].lower())
+            elif line.startswith("*.") and "*" not in line[2:]:
                 acc["suffix"].add(line[2:].lower())
             elif "," not in line and " " not in line:
                 acc["domain"].add(line.lower())
