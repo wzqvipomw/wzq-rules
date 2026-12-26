@@ -1,6 +1,6 @@
 # wzq-rules
 
-个人使用的代理分流规则集，面向 mihomo / OpenClash、Surge、Loon、Shadowrocket、Quantumult X、Egern 和 sing-box。共 52 个分类，每天北京时间 07:30 由 GitHub Actions 从上游自动更新。
+个人使用的代理分流规则集，面向 mihomo / OpenClash、Surge、Loon、Shadowrocket、Quantumult X、Egern 和 sing-box。共 53 个分类，每天北京时间 07:30 由 GitHub Actions 从上游自动更新。
 
 规则数据由 `scripts/build.py` 按 `config/categories.json` 的分类定义，从上游公开列表拉取、去重排序并转换格式；`custom/` 下的手写规则会合并进对应分类。本仓库只做聚合与格式转换，规则质量取决于上游。
 
@@ -75,7 +75,7 @@ summary.json            最近一次构建的日期与各分类规则数统计
 | `douyin` | 抖音 | 71 | geosite:douyin |
 | `ecommerce` | 海外电商 | 1332 | geosite:category-ecommerce |
 | `encrypted-dns` | 加密 DNS DoH/DoT（Aethersailor） | 5370 | aethersailor:rule/Encrypted_DNS.list |
-| `fake-ip-filter` | Fake-IP 过滤（手写，见 custom/fake-ip-filter.list） | 16 | custom:custom/fake-ip-filter.list |
+| `fake-ip-filter` | Fake-IP 过滤（手写 + Bett Rules） | 126 | bett-rules:geo/geosite/fakeip-filter.list, custom:custom/fake-ip-filter.list |
 | `finance` | 金融服务 | 1277 | geosite:category-finance |
 | `forum` | 海外论坛 | 114 | geosite:category-forums |
 | `game-download-cdn` | 游戏下载 CDN（Aethersailor） | 517 | aethersailor:rule/Game_Download_CDN.list |
@@ -83,6 +83,7 @@ summary.json            最近一次构建的日期与各分类规则数统计
 | `games-cn` | 游戏大陆可直连 | 37 | geosite:category-games@cn |
 | `gfw` | GFW 屏蔽域名 | 4474 | geosite:gfw |
 | `github` | GitHub | 66 | geosite:github |
+| `httpdns` | HTTPDNS 拦截（Bett Rules） | 22 | bett-rules:geo/geosite/httpdns.list |
 | `google` | Google 服务 | 1088 | geosite:google |
 | `hulu` | Hulu | 48 | geosite:hulu |
 | `microsoft` | Microsoft 服务 | 758 | geosite:microsoft |
@@ -113,13 +114,14 @@ summary.json            最近一次构建的日期与各分类规则数统计
 
 ## 自定义规则
 
-往已有分类加自己的条目：在 `custom/` 下建 `<分类名>.list`（如 `custom/ai.list`），一行一条 classical 规则，构建时自动合并去重。新增纯手写分类、格式细节见 [`custom/README.md`](custom/README.md)。`fake-ip-filter` 就是纯手写分类，内容在 `custom/fake-ip-filter.list`。
+往已有分类加自己的条目：在 `custom/` 下建 `<分类名>.list`（如 `custom/ai.list`），一行一条 classical 规则，构建时自动合并去重。新增纯手写分类、格式细节见 [`custom/README.md`](custom/README.md)。`fake-ip-filter` 的手写部分在 `custom/fake-ip-filter.list`，另合并 Bett Rules 的 fakeip-filter。
 
 ## 数据来源与许可
 
 - 主要来源：[MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)（GPL-3.0，`meta` 分支的 geosite / geoip 文本列表）
 - 流媒体地区拆分（`stream-*`）、`speedtest`、`sogouinput` 及 `cdn` 的一部分：[SukkaW/Surge](https://github.com/SukkaW/Surge)（AGPL-3.0），经其 GitHub 镜像 [SukkaLab/ruleset.skk.moe](https://github.com/SukkaLab/ruleset.skk.moe) 拉取
 - `steam-cdn`、`game-download-cdn`、`encrypted-dns`：[Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules)（CC BY-SA 4.0，`rule/` 目录）
+- `fake-ip-filter` 的一部分与 `httpdns`：[appshubcc/bett-rules](https://github.com/appshubcc/bett-rules)（GPL-3.0，`meta` 分支）
 - `custom/` 下为手写规则
 - 本仓库以 GPL-3.0 发布，见 [`LICENSE`](LICENSE)；来源与附带脚本出处见 [`NOTICE.md`](NOTICE.md)
 
