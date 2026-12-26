@@ -1,6 +1,6 @@
 {
   "generated_at": "2026-12-26",
-  "total_rules": 172422,
+  "total_rules": 172428,
   "categories": {
     "abema": {
       "description": "AbemaTV",
@@ -130,7 +130,7 @@
     },
     "cdn": {
       "description": "CDN 静态资源（MetaCubeX + Sukka 合并）",
-      "count": 4914,
+      "count": 4917,
       "sources": [
         "geosite:category-cdn-!cn",
         "sukka:domainset/cdn.txt",
@@ -286,7 +286,7 @@
     },
     "encrypted-dns": {
       "description": "加密 DNS DoH/DoT（Aethersailor）",
-      "count": 5352,
+      "count": 5353,
       "sources": [
         "aethersailor:rule/Encrypted_DNS.list"
       ],
@@ -692,7 +692,7 @@
     },
     "speedtest": {
       "description": "测速域名（Sukka）",
-      "count": 3619,
+      "count": 3621,
       "sources": [
         "sukka:domainset/speedtest.txt"
       ],

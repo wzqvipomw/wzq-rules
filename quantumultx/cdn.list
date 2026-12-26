@@ -467,6 +467,7 @@ HOST-SUFFIX,edgestorewebcdn.azureedge.net
 HOST-SUFFIX,edgesuite.net
 HOST-SUFFIX,eggjs.org
 HOST-SUFFIX,ehgt.org
+HOST-SUFFIX,elfsightcdn.com
 HOST-SUFFIX,els-cdn.com
 HOST-SUFFIX,embedgram.com
 HOST-SUFFIX,emotivecdn.io
@@ -1579,6 +1580,7 @@ HOST,assets.cloudpilot.ai
 HOST,assets.cmcmarkets.com
 HOST,assets.codeguru.com
 HOST,assets.codepen.io
+HOST,assets.coderabbit.ai
 HOST,assets.coinbase.com
 HOST,assets.coingecko.com
 HOST,assets.context.ly
@@ -3590,6 +3592,7 @@ HOST,media.infosec.exchange
 HOST,media.inhumanity.com
 HOST,media.invisioncic.com
 HOST,media.istockphoto.com
+HOST,media.jewelfeed.com
 HOST,media.karousell.com
 HOST,media.kit.com
 HOST,media.lantern.io
