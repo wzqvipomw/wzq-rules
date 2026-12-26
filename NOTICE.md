@@ -20,6 +20,10 @@
   （CC BY-SA 4.0；`rule/` 目录下的 `Steam_CDN.list`、`Game_Download_CDN.list`、
   `Encrypted_DNS.list`，用于 `steam-cdn` / `game-download-cdn` / `encrypted-dns` 分类）
 
+- [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules)
+  （GPL-3.0；`meta` 分支的 `geo/geosite/fakeip-filter.list` 与
+  `geo/geosite/httpdns.list`，用于 `fake-ip-filter` 分类的一部分与 `httpdns` 分类）
+
 各上游数据仍受其各自协议约束（GPL-3.0 / AGPL-3.0 / CC BY-SA 4.0），
 本仓库的聚合与格式转换不改变这些协议；使用对应分类时请同时遵守上游协议。
 
