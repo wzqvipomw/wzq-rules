@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26",
-  "total_rules": 172428,
+  "generated_at": "2026-12-27",
+  "total_rules": 172506,
   "categories": {
     "abema": {
       "description": "AbemaTV",
@@ -130,7 +130,7 @@
     },
     "cdn": {
       "description": "CDN 静态资源（MetaCubeX + Sukka 合并）",
-      "count": 4917,
+      "count": 4921,
       "sources": [
         "geosite:category-cdn-!cn",
         "sukka:domainset/cdn.txt",
@@ -286,7 +286,7 @@
     },
     "encrypted-dns": {
       "description": "加密 DNS DoH/DoT（Aethersailor）",
-      "count": 5353,
+      "count": 5351,
       "sources": [
         "aethersailor:rule/Encrypted_DNS.list"
       ],
@@ -413,7 +413,7 @@
     },
     "gfw": {
       "description": "GFW 屏蔽域名",
-      "count": 4475,
+      "count": 4515,
       "sources": [
         "geosite:gfw"
       ],
@@ -625,7 +625,7 @@
     },
     "proxy": {
       "description": "海外需代理域名（geolocation-!cn）",
-      "count": 26934,
+      "count": 26970,
       "sources": [
         "geosite:geolocation-!cn"
       ],
