@@ -24,3 +24,5 @@ domain_suffix_set:
   - 'twvid.com'
   - 'vine.co'
   - 'x.com'
+domain_set:
+  - 'o30969.ingest.us.sentry.io'

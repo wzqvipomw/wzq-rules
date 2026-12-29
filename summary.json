@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28",
-  "total_rules": 173084,
+  "generated_at": "2026-12-29",
+  "total_rules": 173124,
   "categories": {
     "abema": {
       "description": "AbemaTV",
@@ -22,7 +22,7 @@
     },
     "adrules": {
       "description": "广告拦截",
-      "count": 916,
+      "count": 917,
       "sources": [
         "geosite:category-ads-all"
       ],
@@ -40,7 +40,7 @@
     },
     "ai": {
       "description": "AI 服务（OpenAI、Claude、Gemini、Copilot 等）",
-      "count": 253,
+      "count": 255,
       "sources": [
         "geosite:category-ai-!cn"
       ],
@@ -58,7 +58,7 @@
     },
     "apple": {
       "description": "Apple 服务",
-      "count": 1668,
+      "count": 1669,
       "sources": [
         "geosite:apple"
       ],
@@ -76,7 +76,7 @@
     },
     "apple-cn": {
       "description": "Apple 大陆可直连",
-      "count": 304,
+      "count": 305,
       "sources": [
         "geosite:apple@cn"
       ],
@@ -286,7 +286,7 @@
     },
     "encrypted-dns": {
       "description": "加密 DNS DoH/DoT（Aethersailor）",
-      "count": 5929,
+      "count": 5930,
       "sources": [
         "aethersailor:rule/Encrypted_DNS.list"
       ],
@@ -341,7 +341,7 @@
     },
     "forum": {
       "description": "海外论坛",
-      "count": 115,
+      "count": 116,
       "sources": [
         "geosite:category-forums"
       ],
@@ -426,7 +426,7 @@
     },
     "github": {
       "description": "GitHub",
-      "count": 64,
+      "count": 44,
       "sources": [
         "geosite:github"
       ],
@@ -444,7 +444,7 @@
     },
     "google": {
       "description": "Google 服务",
-      "count": 969,
+      "count": 983,
       "sources": [
         "geosite:google"
       ],
@@ -625,7 +625,7 @@
     },
     "proxy": {
       "description": "海外需代理域名（geolocation-!cn）",
-      "count": 26970,
+      "count": 26988,
       "sources": [
         "geosite:geolocation-!cn"
       ],
@@ -638,7 +638,7 @@
     },
     "socialmedia": {
       "description": "海外社交媒体",
-      "count": 625,
+      "count": 626,
       "sources": [
         "geosite:category-social-media-!cn"
       ],
@@ -692,7 +692,7 @@
     },
     "speedtest": {
       "description": "测速域名（Sukka）",
-      "count": 3621,
+      "count": 3624,
       "sources": [
         "sukka:domainset/speedtest.txt"
       ],
@@ -854,7 +854,7 @@
     },
     "telegram": {
       "description": "Telegram（域名+IP）",
-      "count": 33,
+      "count": 34,
       "sources": [
         "geosite:telegram",
         "geoip:telegram"
@@ -909,7 +909,7 @@
     },
     "twitter": {
       "description": "Twitter/X",
-      "count": 24,
+      "count": 25,
       "sources": [
         "geosite:twitter"
       ],
@@ -927,7 +927,7 @@
     },
     "youtube": {
       "description": "YouTube",
-      "count": 179,
+      "count": 194,
       "sources": [
         "geosite:youtube"
       ],
