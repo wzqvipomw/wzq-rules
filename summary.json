@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-29",
-  "total_rules": 173124,
+  "generated_at": "2026-12-30",
+  "total_rules": 173147,
   "categories": {
     "abema": {
       "description": "AbemaTV",
@@ -22,7 +22,7 @@
     },
     "adrules": {
       "description": "广告拦截",
-      "count": 917,
+      "count": 904,
       "sources": [
         "geosite:category-ads-all"
       ],
@@ -40,7 +40,7 @@
     },
     "ai": {
       "description": "AI 服务（OpenAI、Claude、Gemini、Copilot 等）",
-      "count": 255,
+      "count": 256,
       "sources": [
         "geosite:category-ai-!cn"
       ],
@@ -130,7 +130,7 @@
     },
     "cdn": {
       "description": "CDN 静态资源（MetaCubeX + Sukka 合并）",
-      "count": 4921,
+      "count": 4922,
       "sources": [
         "geosite:category-cdn-!cn",
         "sukka:domainset/cdn.txt",
@@ -170,7 +170,7 @@
     },
     "cn": {
       "description": "大陆域名",
-      "count": 108629,
+      "count": 108644,
       "sources": [
         "geosite:cn"
       ],
@@ -196,7 +196,7 @@
     },
     "crypto": {
       "description": "加密货币交易所",
-      "count": 248,
+      "count": 249,
       "sources": [
         "geosite:category-cryptocurrency"
       ],
@@ -286,7 +286,7 @@
     },
     "encrypted-dns": {
       "description": "加密 DNS DoH/DoT（Aethersailor）",
-      "count": 5930,
+      "count": 5924,
       "sources": [
         "aethersailor:rule/Encrypted_DNS.list"
       ],
@@ -323,7 +323,7 @@
     },
     "finance": {
       "description": "金融服务",
-      "count": 1275,
+      "count": 1276,
       "sources": [
         "geosite:category-finance"
       ],
@@ -377,7 +377,7 @@
     },
     "games": {
       "description": "游戏平台",
-      "count": 1216,
+      "count": 1217,
       "sources": [
         "geosite:category-games"
       ],
@@ -444,7 +444,7 @@
     },
     "google": {
       "description": "Google 服务",
-      "count": 983,
+      "count": 984,
       "sources": [
         "geosite:google"
       ],
@@ -498,7 +498,7 @@
     },
     "microsoft": {
       "description": "Microsoft 服务",
-      "count": 713,
+      "count": 714,
       "sources": [
         "geosite:microsoft"
       ],
@@ -625,7 +625,7 @@
     },
     "proxy": {
       "description": "海外需代理域名（geolocation-!cn）",
-      "count": 26988,
+      "count": 26999,
       "sources": [
         "geosite:geolocation-!cn"
       ],
@@ -638,7 +638,7 @@
     },
     "socialmedia": {
       "description": "海外社交媒体",
-      "count": 626,
+      "count": 629,
       "sources": [
         "geosite:category-social-media-!cn"
       ],
@@ -692,7 +692,7 @@
     },
     "speedtest": {
       "description": "测速域名（Sukka）",
-      "count": 3624,
+      "count": 3625,
       "sources": [
         "sukka:domainset/speedtest.txt"
       ],
@@ -873,7 +873,7 @@
     },
     "tiktok": {
       "description": "TikTok",
-      "count": 40,
+      "count": 44,
       "sources": [
         "geosite:tiktok"
       ],
@@ -909,7 +909,7 @@
     },
     "twitter": {
       "description": "Twitter/X",
-      "count": 25,
+      "count": 26,
       "sources": [
         "geosite:twitter"
       ],

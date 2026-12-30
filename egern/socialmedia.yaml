@@ -12,6 +12,7 @@ domain_suffix_set:
   - 'ads-twitter.com'
   - 'adv.vk.com'
   - 'advancediddetection.com'
+  - 'alive.bar'
   - 'analytics.facebook.com'
   - 'analytics.vk.com'
   - 'apiok.ru'
@@ -564,6 +565,7 @@ domain_suffix_set:
   - 'twvid.com'
   - 'userapi.com'
   - 'userapi.ru'
+  - 'utopia.cool'
   - 'viewpointsfromfacebook.com'
   - 'vine.co'
   - 'vk-analytics.ru'
@@ -615,6 +617,7 @@ domain_suffix_set:
 domain_set:
   - 'adblogger.vk.com'
   - 'adblogger.vk.ru'
+  - 'ads-api.twitter.com'
   - 'ads.vk.com'
   - 'ads.vk.ru'
   - 'adv.vk.ru'
