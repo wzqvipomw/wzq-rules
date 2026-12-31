@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30",
-  "total_rules": 173147,
+  "generated_at": "2026-12-31",
+  "total_rules": 173172,
   "categories": {
     "abema": {
       "description": "AbemaTV",
@@ -22,7 +22,7 @@
     },
     "adrules": {
       "description": "广告拦截",
-      "count": 904,
+      "count": 905,
       "sources": [
         "geosite:category-ads-all"
       ],
@@ -40,7 +40,7 @@
     },
     "ai": {
       "description": "AI 服务（OpenAI、Claude、Gemini、Copilot 等）",
-      "count": 256,
+      "count": 257,
       "sources": [
         "geosite:category-ai-!cn"
       ],
@@ -151,7 +151,7 @@
     },
     "cloudflare": {
       "description": "Cloudflare（域名+IP）",
-      "count": 990,
+      "count": 993,
       "sources": [
         "geosite:cloudflare",
         "geoip:cloudflare"
@@ -183,7 +183,7 @@
     },
     "cncidr": {
       "description": "大陆 IP 段",
-      "count": 5404,
+      "count": 5407,
       "sources": [
         "geoip:cn"
       ],
@@ -286,7 +286,7 @@
     },
     "encrypted-dns": {
       "description": "加密 DNS DoH/DoT（Aethersailor）",
-      "count": 5924,
+      "count": 5927,
       "sources": [
         "aethersailor:rule/Encrypted_DNS.list"
       ],
@@ -323,7 +323,7 @@
     },
     "finance": {
       "description": "金融服务",
-      "count": 1276,
+      "count": 1277,
       "sources": [
         "geosite:category-finance"
       ],
@@ -377,7 +377,7 @@
     },
     "games": {
       "description": "游戏平台",
-      "count": 1217,
+      "count": 1218,
       "sources": [
         "geosite:category-games"
       ],
@@ -444,7 +444,7 @@
     },
     "google": {
       "description": "Google 服务",
-      "count": 984,
+      "count": 986,
       "sources": [
         "geosite:google"
       ],
@@ -625,7 +625,7 @@
     },
     "proxy": {
       "description": "海外需代理域名（geolocation-!cn）",
-      "count": 26999,
+      "count": 27006,
       "sources": [
         "geosite:geolocation-!cn"
       ],
@@ -692,7 +692,7 @@
     },
     "speedtest": {
       "description": "测速域名（Sukka）",
-      "count": 3625,
+      "count": 3628,
       "sources": [
         "sukka:domainset/speedtest.txt"
       ],
