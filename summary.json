@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31",
-  "total_rules": 173172,
+  "generated_at": "2027-01-01",
+  "total_rules": 173226,
   "categories": {
     "abema": {
       "description": "AbemaTV",
@@ -170,7 +170,7 @@
     },
     "cn": {
       "description": "大陆域名",
-      "count": 108644,
+      "count": 108691,
       "sources": [
         "geosite:cn"
       ],
@@ -323,7 +323,7 @@
     },
     "finance": {
       "description": "金融服务",
-      "count": 1277,
+      "count": 1279,
       "sources": [
         "geosite:category-finance"
       ],
@@ -377,7 +377,7 @@
     },
     "games": {
       "description": "游戏平台",
-      "count": 1218,
+      "count": 1220,
       "sources": [
         "geosite:category-games"
       ],
@@ -532,6 +532,24 @@
         "singbox"
       ]
     },
+    "muse": {
+      "description": "Muse（Meta 个人 AI 助手）",
+      "count": 2,
+      "sources": [
+        "custom:custom/muse.list"
+      ],
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
     "netflix": {
       "description": "Netflix",
       "count": 24,
@@ -656,7 +674,7 @@
     },
     "socialmedia-cn": {
       "description": "国内社交媒体",
-      "count": 117,
+      "count": 118,
       "sources": [
         "geosite:category-social-media-cn"
       ],
