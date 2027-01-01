@@ -1,0 +1,5 @@
+# Muse（Meta 个人 AI 助手）
+# 从 ai 分类中单独提取，便于单独分流。
+# 格式见 custom/README.md；构建时合并进 muse 分类。
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,meta.ai

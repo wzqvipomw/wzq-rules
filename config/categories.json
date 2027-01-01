@@ -543,6 +543,22 @@
       ]
     },
     {
+      "name": "muse",
+      "description": "Muse（Meta 个人 AI 助手）",
+      "custom": "custom/muse.list",
+      "formats": [
+        "meta",
+        "meta-domain",
+        "meta-ipcidr",
+        "surge",
+        "loon",
+        "shadowrocket",
+        "quantumultx",
+        "egern",
+        "singbox"
+      ]
+    },
+    {
       "name": "netflix",
       "description": "Netflix",
       "geosite": [
