@@ -1,4 +1,7 @@
 no_resolve: true
 domain_suffix_set:
   - 'meta.ai'
+  - 'metaaiusercontent.com'
+  - 'metaaivm.com'
   - 'muse.ai'
+  - 'museai.com'

@@ -1,6 +1,6 @@
 {
   "generated_at": "2027-01-01",
-  "total_rules": 173226,
+  "total_rules": 173229,
   "categories": {
     "abema": {
       "description": "AbemaTV",
@@ -534,7 +534,7 @@
     },
     "muse": {
       "description": "Muse（Meta 个人 AI 助手）",
-      "count": 2,
+      "count": 5,
       "sources": [
         "custom:custom/muse.list"
       ],
