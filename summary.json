@@ -1,6 +1,6 @@
 {
   "generated_at": "2027-01-01",
-  "total_rules": 173229,
+  "total_rules": 173228,
   "categories": {
     "abema": {
       "description": "AbemaTV",
@@ -286,7 +286,7 @@
     },
     "encrypted-dns": {
       "description": "加密 DNS DoH/DoT（Aethersailor）",
-      "count": 5927,
+      "count": 5926,
       "sources": [
         "aethersailor:rule/Encrypted_DNS.list"
       ],
